@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Salesforce Developer &amp; Admin Tools — Caffeinated Cloud Consulting Group</title>
+  <style>
+    :root,
+    body[data-demo-theme="light"] {
+      --demo-bg: #f6f4ef;
+      --demo-card: #ffffff;
+      --demo-text: #181615;
+      --demo-muted: #524d47;
+      --demo-border: rgba(24, 22, 21, 0.12);
+      --demo-shadow: 0 2px 6px rgba(24, 22, 21, 0.03), 0 18px 40px -18px rgba(24, 22, 21, 0.08);
+      --sfc-surface: #ffffff;
+      --sfc-surface-alt: #f5f4f0;
+      --sfc-accent: #3b5bdb;
+      --sfc-accent-contrast: #ffffff;
+    }
+
+    body[data-demo-theme="dark"] {
+      --demo-bg: #131211;
+      --demo-card: #1b1918;
+      --demo-text: #f4f1ea;
+      --demo-muted: #c2bbb0;
+      --demo-border: rgba(255, 255, 255, 0.13);
+      --demo-shadow: 0 2px 8px rgba(0, 0, 0, 0.25), 0 20px 44px -18px rgba(0, 0, 0, 0.45);
+      --sfc-surface: #22201e;
+      --sfc-surface-alt: #171615;
+      --sfc-accent: #3b5bdb;
+      --sfc-accent-contrast: #ffffff;
+    }
+
+    body[data-demo-theme="roast"] {
+      --demo-bg: #faf6f1;
+      --demo-card: #ffffff;
+      --demo-text: #1c1917;
+      --demo-muted: #57534e;
+      --demo-border: rgba(28, 25, 23, 0.13);
+      --demo-shadow: 0 2px 6px rgba(28, 25, 23, 0.03), 0 18px 40px -18px rgba(154, 52, 18, 0.09);
+      --sfc-surface: #ffffff;
+      --sfc-surface-alt: #f7f3ee;
+      --sfc-accent: #9a3412;
+      --sfc-accent-contrast: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--demo-bg);
+      color: var(--demo-text);
+      line-height: 1.55;
+      /* Simulate Carrd's common centered container alignment to verify .sfc-root isolation */
+      text-align: center;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .demo-bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: color-mix(in srgb, var(--demo-card) 92%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--demo-border);
+      padding: 11px 18px;
+    }
+
+    .demo-bar-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+    }
+
+    .demo-brand {
+      font-weight: 700;
+      font-size: 0.93rem;
+      letter-spacing: -0.015em;
+    }
+
+    .demo-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .demo-nav-link,
+    .demo-pill {
+      appearance: none;
+      border: 1px solid var(--demo-border);
+      background: var(--demo-card);
+      color: inherit;
+      font: inherit;
+      font-size: 0.81rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .demo-nav-link:hover,
+    .demo-pill:hover {
+      border-color: var(--sfc-accent);
+    }
+
+    .demo-pill[aria-pressed="true"] {
+      background: var(--sfc-accent);
+      color: var(--sfc-accent-contrast);
+      border-color: var(--sfc-accent);
+    }
+
+    .demo-nav-link:focus-visible,
+    .demo-pill:focus-visible {
+      outline: 2.5px solid var(--sfc-accent);
+      outline-offset: 2px;
+    }
+
+    main {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 36px 18px 72px;
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+
+    body[data-demo-frame="mobile"] main {
+      max-width: 375px;
+      padding-left: 8px;
+      padding-right: 8px;
+    }
+
+    .demo-hero {
+      max-width: 740px;
+      margin: 0 auto;
+    }
+
+    .demo-eyebrow {
+      display: inline-block;
+      padding: 4px 12px;
+      margin-bottom: 10px;
+      border-radius: 999px;
+      border: 1px solid var(--demo-border);
+      background: var(--demo-card);
+      font-size: 0.78rem;
+      font-weight: 650;
+      color: var(--demo-muted);
+    }
+
+    .demo-hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+    }
+
+    .demo-hero p {
+      margin: 0;
+      color: var(--demo-muted);
+      font-size: 1.02rem;
+    }
+
+    .demo-section {
+      background: var(--demo-card);
+      border: 1px solid var(--demo-border);
+      border-radius: 22px;
+      padding: clamp(18px, 2.8vw, 32px);
+      box-shadow: var(--demo-shadow);
+      text-align: left;
+    }
+
+    .demo-section-head {
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--demo-border);
+    }
+
+    .demo-section-head h2 {
+      margin: 0 0 5px;
+      font-size: 1.35rem;
+      letter-spacing: -0.015em;
+    }
+
+    .demo-section-head p {
+      margin: 0;
+      color: var(--demo-muted);
+      font-size: 0.94rem;
+    }
+  </style>
+</head>
+<body data-demo-theme="light">
+  <header class="demo-bar">
+    <div class="demo-bar-inner">
+      <div class="demo-brand">C3G Salesforce Tools &middot; Carrd Embed Preview</div>
+      <nav class="demo-controls" aria-label="Tool sections">
+        <a class="demo-nav-link" href="#cron-section">Cron Builder</a>
+        <a class="demo-nav-link" href="#id-section">ID Converter</a>
+        <a class="demo-nav-link" href="#dates-section">SOQL Dates</a>
+      </nav>
+      <div class="demo-controls" role="group" aria-label="Preview theme and viewport">
+        <button type="button" class="demo-pill" data-set-theme="light" aria-pressed="true">Crema Light</button>
+        <button type="button" class="demo-pill" data-set-theme="dark" aria-pressed="false">Espresso Dark</button>
+        <button type="button" class="demo-pill" data-set-theme="roast" aria-pressed="false">Roast Accent</button>
+        <button type="button" class="demo-pill" id="toggle-mobile" aria-pressed="false">375px Width</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="demo-hero">
+      <span class="demo-eyebrow">Caffeinated Cloud Consulting Group &middot; Client-Side Utilities</span>
+      <h1>Salesforce Tools Built for Clarity &amp; Speed</h1>
+      <p>Thoughtful, zero-dependency utilities for Salesforce admins, architects, and Apex engineers. Everything runs locally in your browser with zero tracking.</p>
+    </div>
+
+    <section class="demo-section" id="cron-section" aria-labelledby="h-cron">
+      <div class="demo-section-head">
+        <h2 id="h-cron">Salesforce Apex Cron Expression Builder</h2>
+        <p>Build, validate, and preview <code>System.schedule</code> 6- and 7-field schedules with DST-aware fire times and ready-to-paste Apex.</p>
+      </div>
+      <div id="sf-cron" data-sfc-tool="cron">
+        <noscript>
+          <p><strong>Salesforce cron format:</strong>
+          <code>Seconds Minutes Hours Day_of_month Month Day_of_week [Year]</code>.
+          Seconds and minutes take a single integer (0–59). Put <code>?</code> in either
+          Day_of_month or Day_of_week. Day of week runs 1 = Sunday to 7 = Saturday.
+          Example: <code>0 0 8 ? * MON-FRI</code> runs at 8:00 AM Monday through Friday.
+          Enable JavaScript to use the interactive builder.</p>
+        </noscript>
+      </div>
+    </section>
+
+    <section class="demo-section" id="id-section" aria-labelledby="h-id">
+      <div class="demo-section-head">
+        <h2 id="h-id">Salesforce 15 &harr; 18 Character ID Converter</h2>
+        <p>Convert single or bulk record IDs and Salesforce URLs locally with visual 5-bit checksum inspection and automatic case restoration.</p>
+      </div>
+      <div id="sf-id" data-sfc-tool="id">
+        <noscript>
+          <p><strong>Salesforce record IDs:</strong> 15-character IDs are case-sensitive; 18-character IDs append a 3-character base-32 suffix encoding uppercase positions (equivalent to <code>CASESAFEID(Id)</code>). Enable JavaScript to convert single or bulk IDs in your browser.</p>
+        </noscript>
+      </div>
+    </section>
+
+    <section class="demo-section" id="dates-section" aria-labelledby="h-dates">
+      <div class="demo-section-head">
+        <h2 id="h-dates">SOQL Date Literal Explainer</h2>
+        <p>Inspect exact local and UTC boundaries across all 44 documented SOQL relative date literals and 7 comparison operators.</p>
+      </div>
+      <div id="sf-dates" data-sfc-tool="dates">
+        <noscript>
+          <p><strong>SOQL date literals:</strong> Relative tokens such as <code>TODAY</code>, <code>LAST_N_DAYS:30</code>, <code>THIS_QUARTER</code>, and <code>THIS_FISCAL_YEAR</code> resolve to midnight-anchored date ranges in the querying user's timezone. Enable JavaScript to calculate exact UTC and local ranges.</p>
+        </noscript>
+      </div>
+    </section>
+  </main>
+
+  <script src="../dist/cron.min.js" defer></script>
+  <script src="../dist/id.min.js" defer></script>
+  <script src="../dist/dates.min.js" defer></script>
+  <script>
+    (function () {
+      var themeBtns = document.querySelectorAll('[data-set-theme]');
+      themeBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var next = btn.getAttribute('data-set-theme') || 'light';
+          document.body.setAttribute('data-demo-theme', next);
+          themeBtns.forEach(function (b) {
+            b.setAttribute('aria-pressed', String(b === btn));
+          });
+        });
+      });
+
+      var mobileBtn = document.getElementById('toggle-mobile');
+      if (mobileBtn) {
+        mobileBtn.addEventListener('click', function () {
+          var active = document.body.getAttribute('data-demo-frame') === 'mobile';
+          if (active) document.body.removeAttribute('data-demo-frame');
+          else document.body.setAttribute('data-demo-frame', 'mobile');
+          mobileBtn.setAttribute('aria-pressed', String(!active));
+        });
+      }
+
+      window.addEventListener('load', function () {
+        if (!window.C3GTools) {
+          document.querySelectorAll('[data-sfc-tool]').forEach(function (el) {
+            var msg = document.createElement('p');
+            msg.style.cssText = 'padding:12px 14px;border:1px solid #d97706;border-radius:8px;font-size:0.9rem;margin:0;';
+            msg.textContent = 'Bundle script could not load in this preview context (IDE HTML previews block ../dist/*.min.js, or the server was started inside demo/ instead of the repo root). Open http://localhost:4173 (npm run demo) in your browser.';
+            el.appendChild(msg);
+          });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
