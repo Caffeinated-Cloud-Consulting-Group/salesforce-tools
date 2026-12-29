@@ -1,0 +1,62 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Verify tag matches package.json version
+        run: |
+          TAG_VER="${GITHUB_REF_NAME#v}"
+          PKG_VER="$(node -p "require('./package.json').version")"
+          if [ "$TAG_VER" != "$PKG_VER" ]; then
+            echo "Tag version ($TAG_VER) does not match package.json ($PKG_VER)"
+            exit 1
+          fi
+
+      - name: Run full check suite
+        run: npm run check
+
+      - name: Verify committed dist/ matches fresh build
+        run: git diff --exit-code dist/
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            dist/id.min.js dist/id.css \
+            dist/dates.min.js dist/dates.css \
+            dist/cron.min.js dist/cron.css \
+            dist/all.min.js dist/all.css \
+            --generate-notes \
+            --title "$GITHUB_REF_NAME"
+
+      - name: Smoke-test jsDelivr endpoints
+        run: |
+          BASE="https://cdn.jsdelivr.net/gh/${GITHUB_REPOSITORY}@${GITHUB_REF_NAME}/dist"
+          for FILE in id.min.js dates.min.js cron.min.js all.min.js; do
+            echo "Checking ${BASE}/${FILE}..."
+            STATUS="$(curl -s -o /dev/null -w '%{http_code}' "${BASE}/${FILE}")"
+            if [ "$STATUS" != "200" ]; then
+              echo "Expected HTTP 200 for ${FILE}, got ${STATUS}"
+              exit 1
+            fi
+          done
