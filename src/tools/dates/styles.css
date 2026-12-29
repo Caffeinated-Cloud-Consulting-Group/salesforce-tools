@@ -1,0 +1,45 @@
+.sfc-root .sfc-dt-wrap {
+  display: grid;
+  gap: 6px;
+  padding-top: 2px;
+}
+.sfc-root .sfc-dt-ref {
+  display: flex;
+  justify-content: center;
+}
+.sfc-root .sfc-dt-tag {
+  font: 650 0.72em/1.2 var(--f);
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--s2);
+  border: 1px solid var(--b);
+}
+.sfc-root .sfc-dt-tr {
+  position: relative;
+  height: 14px;
+  border-radius: 999px;
+  background: color-mix(in srgb, currentColor 9%, transparent);
+  border: 1px solid var(--b);
+  overflow: hidden;
+}
+.sfc-root .sfc-dt-wn {
+  position: absolute;
+  inset: 1px auto;
+  background: var(--a);
+  border-radius: 999px;
+  box-shadow: 0 0 10px color-mix(in srgb, var(--a) 35%, transparent);
+}
+.sfc-root .sfc-dt-pn {
+  position: absolute;
+  inset: 0 auto 0 50%;
+  width: 2.5px;
+  transform: translateX(-50%);
+  background: currentColor;
+}
+.sfc-root .sfc-dt-lb {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font: 600 0.76em/1.3 var(--f);
+  color: var(--m);
+}
