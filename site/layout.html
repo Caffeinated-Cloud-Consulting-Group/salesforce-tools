@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{title}}</title>
+{{headMetaHtml}}
+  <meta name="theme-color" content="#0C2340">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin-800.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{siteCssHref}}">
+{{jsonLdHtml}}
+</head>
+<body data-theme="{{themeKey}}" data-format="{{pageFormat}}">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-brand" href="/"{{brandAriaCurrent}}>
+        <img src="{{headerLogoPath}}" alt="" width="30" height="32" decoding="async">
+        <span>{{brandWordmark}}</span>
+      </a>
+      <nav class="site-nav" aria-label="Tools">
+{{headerNavHtml}}
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+{{openingHtml}}
+{{mainContentHtml}}
+{{ctaSectionHtml}}
+{{bottomBreadcrumbHtml}}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-top">
+        <p class="footer-copy">{{footerCopyright}}</p>
+        <nav class="footer-nav" aria-label="Footer">
+          <a href="{{mainSiteUrl}}">C3G home</a>
+          <a href="/">Salesforce tools</a>
+          <a href="{{repoUrl}}">Source code</a>
+        </nav>
+      </div>
+      <p class="footer-note">{{footerNote}}</p>
+    </div>
+  </footer>
+{{widgetScriptHtml}}
+</body>
+</html>

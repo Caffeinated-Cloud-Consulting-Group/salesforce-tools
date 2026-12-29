@@ -25,16 +25,16 @@ const SN = `${S1}\n${S_LOWER}\n'00300000003T2PG',\nhttps://example.my.salesforce
 
 const ID_REF: ReferenceDrawerConfig = {
   title: 'Salesforce Record ID & CASESAFEID Reference',
-  subtitle: 'At-a-glance 15 vs. 18 cheat sheet, checksum rules & official Salesforce docs',
-  cheatTitle: 'Quick ID Cheat Sheet',
+  subtitle: '15 vs. 18 cheat sheet, checksum rules & official Salesforce docs',
+  cheatTitle: 'ID format cheat sheet',
   cheats: [
-    { token: '15-char ID', meaning: 'Case-sensitive \u00B7 Standard reports, Classic URLs & formulas' },
-    { token: '18-char ID', meaning: 'Case-safe (CASESAFEID) \u00B7 Flows, SOQL, APIs & spreadsheets' },
+    { token: '15-char ID', meaning: 'Case-sensitive: standard reports, Classic URLs & formulas' },
+    { token: '18-char ID', meaning: 'Case-safe (CASESAFEID): Flows, SOQL, APIs & spreadsheets' },
     { token: 'Chars 1\u20133', meaning: 'Object prefix (001 Account, 003 Contact, 006 Opp, 500 Case)' },
     { token: 'Chars 16\u201318', meaning: '3 base-32 chars encoding uppercase A\u2013Z positions in 5-char chunks' },
     { token: 'A\u2013Z, 0\u20135', meaning: 'Valid checksum suffix characters (0 \u2192 A, 25 \u2192 Z, 26 \u2192 0, 31 \u2192 5)' },
   ],
-  gotchaTitle: 'Admin Tips & Privacy Guarantees',
+  gotchaTitle: 'Admin tips & privacy guarantees',
   gotchas: [
     {
       title: 'Always use 18-char IDs in Excel & BI joins',
@@ -49,7 +49,7 @@ const ID_REF: ReferenceDrawerConfig = {
       detail: 'Checksum verification catches typos and impossible digit bits offline without connecting to your Salesforce org.',
     },
     {
-      title: '100% local \u2014 never touches the URL or network',
+      title: '100% local: never touches the URL or network',
       detail: 'Pasted record IDs and URLs stay strictly in browser memory and are never written to URL query parameters.',
     },
   ],
@@ -134,15 +134,14 @@ export function mountIdTool(target: string | HTMLElement, options?: IdMountOptio
         bindAriaInvalid(is1 ? sInp : mInp, eId, false);
         setKids(
           outCard,
-          div('sfc-h', el('h3', null, is1 ? 'Converted Record ID' : 'Bulk Conversion Results'), span('sfc-t', 'Waiting for input')),
+          div('sfc-h', el('h3', null, is1 ? 'Converted record ID' : 'Bulk conversion results'), span('sfc-m', 'Waiting for input')),
           div(
             'sfc-hero',
             span('sfc-hero-ic', icHash()),
             div(
               'sfc-hero-txt',
-              span('sfc-k', 'Instant Local Conversion'),
               el('b', null, is1 ? 'Paste a 15- or 18-character ID or Salesforce URL to inspect & convert.' : 'Paste up to 1,000 IDs, SOQL IN (...) items, or URLs to batch-convert.'),
-              el('p', { class: 'sfc-m' }, 'Automatically strips quotes/commas, extracts record IDs from Lightning & Classic URLs, and repairs corrupted letter casing.')
+              el('p', { class: 'sfc-m' }, 'Automatically strips quotes and commas, extracts record IDs from Lightning & Classic URLs, and repairs altered letter casing.')
             )
           )
         );
@@ -156,7 +155,7 @@ export function mountIdTool(target: string | HTMLElement, options?: IdMountOptio
           setKids(errBox, msgBox('sfc-e', r.error));
           setKids(
             outCard,
-            div('sfc-h', el('h3', null, 'Converted Record ID'), span('sfc-t sfc-e', 'Check Input')),
+            div('sfc-h', el('h3', null, 'Converted record ID'), span('sfc-t sfc-e', 'Check input')),
             el('p', { class: 'sfc-m' }, 'Correct the highlighted input on the left to compute canonical 15- and 18-character IDs.')
           );
           say(r.error);
@@ -190,7 +189,7 @@ export function mountIdTool(target: string | HTMLElement, options?: IdMountOptio
           outCard,
           div(
             'sfc-h',
-            el('h3', null, 'Converted Record ID'),
+            el('h3', null, 'Converted record ID'),
             div(
               'sfc-r',
               span('sfc-t sfc-o', r.inputLength === 15 ? '15 \u2192 18' : '18 \u2192 15'),
@@ -198,17 +197,17 @@ export function mountIdTool(target: string | HTMLElement, options?: IdMountOptio
               r.caseRestored && span('sfc-t sfc-w', 'Case restored')
             )
           ),
-          idBox('18-Character Case-Safe ID (CASESAFEID)', id18, id18.slice(15)),
-          idBox('15-Character Case-Sensitive ID', id15),
+          idBox('18-character case-safe ID (CASESAFEID)', id18, id18.slice(15)),
+          idBox('15-character case-sensitive ID', id15),
           div(
             'sfc-sub',
-            div('sfc-h', span('sfc-k', '5-Bit Base-32 Checksum Breakdown'), span('sfc-m', 'Uppercase A\u2013Z highlighted')),
+            div('sfc-h', span('sfc-k', '5-bit base-32 checksum breakdown'), span('sfc-m', 'Uppercase A\u2013Z highlighted')),
             div(
               'sfc-tw',
               el(
                 'table',
                 { class: 'sfc-id-tbl' },
-                el('thead', null, el('tr', null, ...['Chunk', '5-Char Slice', 'Bits (Rev)', 'Suffix'].map((c) => el('th', { scope: 'col' }, c)))),
+                el('thead', null, el('tr', null, ...['Chunk', '5-char slice', 'Bits (rev)', 'Suffix'].map((c) => el('th', { scope: 'col' }, c)))),
                 el('tbody', null, ...breakdownRows)
               )
             )
@@ -239,7 +238,7 @@ export function mountIdTool(target: string | HTMLElement, options?: IdMountOptio
         outCard,
         div(
           'sfc-h',
-          el('h3', null, 'Bulk Results'),
+          el('h3', null, 'Bulk results'),
           div(
             'sfc-r',
             span('sfc-t sfc-o', `${b.validCount} converted`),
@@ -260,7 +259,7 @@ export function mountIdTool(target: string | HTMLElement, options?: IdMountOptio
           el(
             'table',
             { class: 'sfc-id-tbl' },
-            el('thead', null, el('tr', null, ...['Line', '15-Char', '18-Char', 'Status'].map((c) => el('th', { scope: 'col' }, c)))),
+            el('thead', null, el('tr', null, ...['Line', '15-char', '18-char', 'Status'].map((c) => el('th', { scope: 'col' }, c)))),
             el(
               'tbody',
               null,
@@ -270,7 +269,7 @@ export function mountIdTool(target: string | HTMLElement, options?: IdMountOptio
                   null,
                   ...[
                     r.line,
-                    r.id15 || '\u2014',
+                    r.id15 || '-',
                     r.id18 || r.raw.trim(),
                     span(`sfc-t ${!r.ok ? 'sfc-e' : r.caseRestored ? 'sfc-w' : 'sfc-o'}`, !r.ok ? r.message : r.caseRestored ? 'Case restored' : 'OK'),
                   ].map((v, i) => el('td', i < 3 ? { class: 'sfc-mono' } : null, v))
@@ -291,14 +290,17 @@ export function mountIdTool(target: string | HTMLElement, options?: IdMountOptio
       mWrap.hidden = is1;
       setKids(
         quickRow,
-        span('sfc-m', 'Quick examples:'),
-        ...(is1
-          ? [
-              btn('15-char ID', 'sfc-p', d, () => loadVal(S1)),
-              btn('Lowercased 18-char', 'sfc-p', d, () => loadVal(S_LOWER)),
-              btn('Lightning URL', 'sfc-p', d, () => loadVal(S_URL)),
-            ]
-          : [btn('Mixed 4-row batch (IDs + SOQL + URL)', 'sfc-p', d, () => loadVal(SN))])
+        span('sfc-m', 'Examples:'),
+        div(
+          'sfc-p-strip',
+          ...(is1
+            ? [
+                btn('15-char ID', 'sfc-p', d, () => loadVal(S1)),
+                btn('Lowercased 18-char', 'sfc-p', d, () => loadVal(S_LOWER)),
+                btn('Lightning URL', 'sfc-p', d, () => loadVal(S_URL)),
+              ]
+            : [btn('Mixed 4-row batch (IDs + SOQL + URL)', 'sfc-p', d, () => loadVal(SN))])
+        )
       );
       if (is1) sInp.value = val = val.split(/\r\n|\r|\n/).map((l) => l.trim()).find(Boolean) || '';
       else mInp.value = val;
@@ -308,7 +310,7 @@ export function mountIdTool(target: string | HTMLElement, options?: IdMountOptio
     const deb = debounce(run, 90, d);
     [sInp, mInp].forEach((c) => d.on(c, 'input', () => ((val = c.value), deb())));
 
-    const sampleBtn = put(el('button', { type: 'button', class: 'sfc-p' }), icSparkles(), span(undefined, 'Try sample'));
+    const sampleBtn = put(el('button', { type: 'button' }), icSparkles(), span(undefined, 'Try sample'));
     d.on(sampleBtn, 'click', () => loadVal(mode === 'single' ? S1 : SN));
 
     const resetBtn = put(el('button', { type: 'button' }), icRotate(), span(undefined, 'Reset'));
@@ -334,7 +336,7 @@ export function mountIdTool(target: string | HTMLElement, options?: IdMountOptio
       createReferenceDrawer(ID_REF),
       createAttributionFooter(
         (o.attribution || (ds.attribution as AttributionMode)) || 'compact',
-        '100% client-side \u2014 record IDs never enter the URL.'
+        '100% client-side. Record IDs never enter the URL.'
       ),
       annEl
     );

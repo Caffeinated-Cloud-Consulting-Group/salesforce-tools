@@ -1,0 +1,79 @@
+<div class="container workspace-stage">
+{{toolSectionHtml}}
+</div>
+
+<section class="band-sequence" aria-labelledby="how-to-heading">
+  <div class="container">
+    <h2 id="how-to-heading">How to convert Salesforce IDs</h2>
+    <ol class="sequence-grid cols-2">
+      <li class="sequence-step">
+        <span class="step-num" aria-hidden="true">1</span>
+        <h3>Convert one ID</h3>
+        <p>Paste either format. The converter detects the direction and gives you a copy button for each form.</p>
+      </li>
+      <li class="sequence-step">
+        <span class="step-num" aria-hidden="true">2</span>
+        <h3>Convert a list</h3>
+        <p>Paste one ID or URL per line, up to 1,000. Copy the results or download a CSV. Invalid lines are flagged and left out of the download.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="section-block" aria-labelledby="format-heading">
+  <div class="container split-layout">
+    <div class="split-rail">
+      <h2 id="format-heading">Salesforce ID format</h2>
+    </div>
+    <div class="split-main">
+      <table class="spec-table">
+        <thead>
+          <tr>
+            <th scope="col">Format</th>
+            <th scope="col">Meaning</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">15 characters</th>
+            <td>Case-sensitive.</td>
+          </tr>
+          <tr>
+            <th scope="row">18 characters</th>
+            <td>The same 15 characters plus a three-character suffix. Case-insensitive.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section-block section-ruled" aria-labelledby="faq-heading">
+  <div class="container">
+    <h2 id="faq-heading">Common Salesforce ID questions</h2>
+    <div class="faq-columns">
+      <div class="faq-item">
+        <h3>What's the difference between 15 and 18 character Salesforce IDs?</h3>
+        <p>Changing the case of a letter changes a 15-character ID. The 18-character suffix records which letters are uppercase, so the longer ID is case-insensitive.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How do I convert an 18 character Salesforce ID to 15 characters?</h3>
+        <p>Remove the last three characters, keeping the original capitalization. If the case has changed, our converter restores it from the suffix and shows a warning.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How do I get an 18 character ID in a Salesforce formula?</h3>
+        <p>Use <code>CASESAFEID(Id)</code>. In Apex, <code>to15()</code> returns the 15-character form.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Can I paste a Salesforce record URL?</h3>
+        <p>Yes. The converter reads the ID from Lightning and Salesforce Classic record URLs without opening them.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Does this converter upload my record IDs?</h3>
+        <p>No. It runs in your browser and doesn't put record IDs in the page URL. It checks the format only, not whether a record exists.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{{relatedToolsHtml}}

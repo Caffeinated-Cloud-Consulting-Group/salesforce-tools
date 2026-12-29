@@ -1,0 +1,105 @@
+<div class="container workspace-stage">
+{{toolSectionHtml}}
+</div>
+
+<section class="band-sequence" aria-labelledby="how-to-heading">
+  <div class="container">
+    <h2 id="how-to-heading">How to use the cron builder</h2>
+    <ol class="sequence-grid cols-3">
+      <li class="sequence-step">
+        <span class="step-num" aria-hidden="true">1</span>
+        <h3>Set the schedule</h3>
+        <p>Pick a preset, set each field, or type an expression. The builder flags errors as you type.</p>
+      </li>
+      <li class="sequence-step">
+        <span class="step-num" aria-hidden="true">2</span>
+        <h3>Check the run times</h3>
+        <p>Choose your Salesforce user's timezone and review the next runs. Salesforce may start a job later than scheduled.</p>
+      </li>
+      <li class="sequence-step">
+        <span class="step-num" aria-hidden="true">3</span>
+        <h3>Copy the Apex</h3>
+        <p>Enter a job name and class name, then copy the <code>System.schedule</code> line. Each scheduled job needs a unique name.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="section-block" aria-labelledby="format-heading">
+  <div class="container split-layout">
+    <div class="split-rail">
+      <h2 id="format-heading">Salesforce cron format</h2>
+    </div>
+    <div class="split-main">
+      <p class="syntax-line"><code>Seconds Minutes Hours Day_of_month Month Day_of_week Optional_year</code></p>
+      <table class="spec-table">
+        <thead>
+          <tr>
+            <th scope="col">Field</th>
+            <th scope="col">Values</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Seconds, Minutes</th>
+            <td>0&ndash;59</td>
+          </tr>
+          <tr>
+            <th scope="row">Hours</th>
+            <td>0&ndash;23</td>
+          </tr>
+          <tr>
+            <th scope="row">Day of month</th>
+            <td>1&ndash;31</td>
+          </tr>
+          <tr>
+            <th scope="row">Month</th>
+            <td>1&ndash;12 or JAN&ndash;DEC</td>
+          </tr>
+          <tr>
+            <th scope="row">Day of week</th>
+            <td>1&ndash;7 or SUN&ndash;SAT</td>
+          </tr>
+          <tr>
+            <th scope="row">Year (optional)</th>
+            <td>1970&ndash;2099</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section-block section-ruled" aria-labelledby="faq-heading">
+  <div class="container">
+    <h2 id="faq-heading">Common Salesforce cron questions</h2>
+    <div class="faq-columns">
+      <div class="faq-item">
+        <h3>What does a Salesforce cron expression look like?</h3>
+        <p><code>0 0 9 15 * ? *</code> runs at 9:00 AM on the 15th of every month. The year is optional.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Why does Salesforce cron use a question mark?</h3>
+        <p><code>?</code> means no specific value. Use it in the day-of-month or day-of-week field, whichever one you aren't setting.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Is Sunday 0 or 1 in Salesforce cron?</h3>
+        <p>Sunday is 1 and Saturday is 7. You can also use names, such as <code>MON-FRI</code>.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How do I schedule a job for the last day of the month?</h3>
+        <p>Use <code>L</code> for the last day or <code>LW</code> for the last weekday. For weekdays, <code>6L</code> is the last Friday and <code>2#1</code> is the first Monday.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Which timezone does Salesforce use for scheduled Apex?</h3>
+        <p>The timezone of the user who schedules the job.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Can scheduled Apex run more than once an hour?</h3>
+        <p>Not with a single cron expression: each one runs at most once an hour. To run more often, schedule several separate jobs a few minutes apart using the <strong>Sub-Hourly</strong> tab. An org can have up to 100 scheduled Apex jobs at one time.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{{relatedToolsHtml}}

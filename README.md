@@ -1,13 +1,13 @@
 # C3G Salesforce Tools Library
 
-Zero-dependency, 100% client-side Salesforce engineering tools built by **[Caffeinated Cloud Consulting Group (C3G)](https://caffeinatedcloudconsultinggroup.com)**. Each tool ships as a tiny, self-contained IIFE bundle ready to drop into a **Carrd Pro Plus Embed** (or any webpage) via jsDelivr — with zero network calls, zero cookies, zero storage, and WCAG 2.2 AA accessibility.
+Zero-dependency, 100% client-side Salesforce engineering tools built by **[Caffeinated Cloud Consulting Group (C3G)](https://caffeinatedcloudconsultinggroup.com)**. Use them directly on **[tools.caffeinatedcloudconsultinggroup.com](https://tools.caffeinatedcloudconsultinggroup.com/)**, or embed each self-contained IIFE bundle into a **Carrd Pro Plus Embed** (or any webpage) via jsDelivr — with zero network calls, zero cookies, zero storage, and WCAG 2.2 AA accessibility.
 
-| Tool | Mount Key | Bundle | Size Budget (Min / Gzip) | What It Does |
-|---|---|---|---|---|
-| **Salesforce Cron Expression Builder** | `cron` | `dist/cron.min.js` | ≤ 45 KB / 18 KB | Build, validate, explain in plain English, preview DST-aware next runs, and generate `System.schedule` / Safe Reschedule / Sub-Hourly / `CronTrigger` snippets. |
-| **Salesforce ID Converter (15 ↔ 18)** | `id` | `dist/id.min.js` | ≤ 28 KB / 11 KB | Convert single or bulk (up to 1,000 lines) record IDs and Salesforce URLs with `Id.valueOf(str, true)` case restoration, CSV export, and a live 5-bit checksum inspector. |
-| **SOQL Date Literal Explainer** | `dates` | `dist/dates.min.js` | ≤ 34 KB / 13.5 KB | Calculate exact local and UTC (`Z`) boundaries and `WHERE` clauses for all **44 official SOQL date literals** across all **7 comparison operators** (`=`, `!=`, `<>`, `<`, `<=`, `>`, `>=`). |
-| **Combined Bundle** *(optional)* | `all` | `dist/all.min.js` | ≤ 76 KB / 29 KB | All three tools sharing one copy of core for single-script hosts. |
+| Tool | Hosted URL | Mount Key | Bundle | Size Budget (Min / Gzip) | What It Does |
+|---|---|---|---|---|---|
+| **Salesforce Cron Expression Builder** | [`/salesforce-cron-expression/`](https://tools.caffeinatedcloudconsultinggroup.com/salesforce-cron-expression/) | `cron` | `dist/cron.min.js` | ≤ 45 KB / 18 KB | Build, validate, explain in plain English, preview DST-aware next runs, and generate `System.schedule` / Safe Reschedule / Sub-Hourly / `CronTrigger` snippets. |
+| **Salesforce ID Converter (15 ↔ 18)** | [`/salesforce-id-converter/`](https://tools.caffeinatedcloudconsultinggroup.com/salesforce-id-converter/) | `id` | `dist/id.min.js` | ≤ 28 KB / 11 KB | Convert single or bulk (up to 1,000 lines) record IDs and Salesforce URLs with `Id.valueOf(str, true)` case restoration, CSV export, and a live 5-bit checksum inspector. |
+| **SOQL Date Literal Explainer** | [`/soql-date-literals/`](https://tools.caffeinatedcloudconsultinggroup.com/soql-date-literals/) | `dates` | `dist/dates.min.js` | ≤ 34 KB / 13.5 KB | Calculate exact local and UTC (`Z`) boundaries and `WHERE` clauses for all **44 official SOQL date literals** across all **7 comparison operators** (`=`, `!=`, `<>`, `<`, `<=`, `>`, `>=`). |
+| **Combined Bundle** *(optional)* | — | `all` | `dist/all.min.js` | ≤ 76 KB / 29 KB | All three tools sharing one copy of core for single-script hosts. |
 
 ---
 
@@ -130,7 +130,8 @@ All styles are scoped strictly under `.sfc-root` with `sfc-` prefixed classes an
 
 1. Create `src/tools/<key>/` with pure calculation modules, `styles.css`, `ui.ts`, and `index.ts` calling `registerTool('<key>', toolApi)`. Tools may import from `src/core/`, never from sibling tools.
 2. Export the new tool in `src/all.ts`, add its entry to `scripts/build.mjs`, and add its size budget to `scripts/check-size.mjs`.
-3. Add unit, DOM, and Playwright/axe tests under `test/`, and document the addition in `CHANGELOG.md` and `README.md`.
+3. Add a manifest entry in `site/pages.mjs` and its static HTML fragment in `site/pages/<key>.html` (`data-attribution="none"`), so `scripts/build-site.mjs` generates the hosted page, navigation, cards, JSON-LD, and `sitemap.xml` entry.
+4. Add unit, DOM, and Playwright/axe tests under `test/`, and document the addition in `CHANGELOG.md` and `README.md`.
 
 ---
 
@@ -138,13 +139,20 @@ All styles are scoped strictly under `.sfc-root` with `sfc-` prefixed classes an
 
 ```bash
 npm install
-npm run lint        # ESLint
+npm run lint        # ESLint across src, test, scripts, and site
 npm run typecheck   # TypeScript strict check
 npm test            # Vitest unit, property, DOM, coexistence, and hygiene tests
 npm run build       # Build dist/*.min.js, sourcemaps, and dist/*.css
 npm run size        # Verify minified and gzipped byte budgets
-npm run test:e2e    # Playwright 1280px/375px, keyboard, zero-network, and axe WCAG 2.2 AA scan
+npm run build:site  # Generate _site/ for tools.caffeinatedcloudconsultinggroup.com
+npm run serve:site  # Serve _site/ locally at http://localhost:4174/
+npm run test:e2e    # Playwright 1280px/375px/320px, keyboard, zero-network, and axe WCAG 2.2 AA scan
 ```
+
+### Hosted Tools Site (`tools.caffeinatedcloudconsultinggroup.com`)
+- Built into `_site/` via `npm run build:site` (`scripts/build-site.mjs`) and deployed to GitHub Pages on pushes to `main` via `.github/workflows/pages.yml`.
+- Hosted pages load their own content-hashed bundle (`/assets/js/<tool>.<hash>.min.js`) from the same deployment with self-hosted WOFF2 fonts and zero third-party network requests.
+- Repository **Settings → Pages → Source** uses **GitHub Actions** (restricted to `main`), with custom domain `tools.caffeinatedcloudconsultinggroup.com` managed by Caffeinated Cloud Consulting Group.
 
 ### Versioning & jsDelivr Pinning
 - All tools share a single SemVer Git tag (`v1.0.0`, `v1.0.1`).

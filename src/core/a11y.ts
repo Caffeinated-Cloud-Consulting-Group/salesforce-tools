@@ -21,7 +21,7 @@ export const bindAriaInvalid = (ctrl: HTMLElement, errId: string, bad: boolean):
 
 export const createAttributionFooter = (
   m: AttributionMode = 'compact',
-  note = '100% client-side \u2014 zero network calls.'
+  note = '100% client-side. Zero network calls.'
 ): HTMLElement | null =>
   m === 'none'
     ? null

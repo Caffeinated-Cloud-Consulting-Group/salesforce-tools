@@ -35,8 +35,8 @@ const QUICK_LITERALS = ['TODAY', 'YESTERDAY', 'LAST_N_DAYS:30', 'THIS_WEEK', 'LA
 
 const DATES_REF: ReferenceDrawerConfig = {
   title: 'SOQL Date Literals, Formats & Timezone Reference',
-  subtitle: 'At-a-glance boundary cheat sheet, common gotchas & official Salesforce docs',
-  cheatTitle: 'Quick Literal Cheat Sheet',
+  subtitle: 'Boundary cheat sheet, common gotchas & official Salesforce docs',
+  cheatTitle: 'Date literal cheat sheet',
   cheats: [
     { token: 'Time basis', meaning: 'Midnight (00:00:00) in the querying user\u2019s timezone' },
     { token: 'LAST_N_DAYS:n', meaning: 'Includes today (n + 1 calendar days total, same as LAST_90_DAYS)' },
@@ -45,7 +45,7 @@ const DATES_REF: ReferenceDrawerConfig = {
     { token: 'Date format', meaning: 'YYYY-MM-DD (unquoted in SOQL WHERE)' },
     { token: 'DateTime format', meaning: 'YYYY-MM-DDThh:mm:ssZ or explicit offset -06:00 (unquoted)' },
   ],
-  gotchaTitle: 'Common SOQL Gotchas',
+  gotchaTitle: 'Common SOQL gotchas',
   gotchas: [
     {
       title: 'Use >= to include the current month or quarter',
@@ -123,7 +123,7 @@ export function mountDatesTool(target: string | HTMLElement, options?: DatesMoun
     const tpSel = mkSel([['dateTime', 'DateTime (UTC Z)'], ['date', 'Date (YYYY-MM-DD)']], defTp);
 
     const quickBar = div(
-      'sfc-r',
+      'sfc-p-strip',
       ...QUICK_LITERALS.map((p) => btn(p, 'sfc-p', d, () => ((litInp.value = p), render(true))))
     );
     const idE = uid('err'), errBox = el('div', { id: idE }), rightCard = div('sfc-c');
@@ -205,7 +205,7 @@ export function mountDatesTool(target: string | HTMLElement, options?: DatesMoun
         setKids(errBox, msgBox('sfc-e', eTxt, r.hint && ' ' + r.hint));
         setKids(
           rightCard,
-          div('sfc-h', el('h3', null, 'Resolved Query Window'), span('sfc-t sfc-e', 'Invalid Literal')),
+          div('sfc-h', el('h3', null, 'Resolved query window'), span('sfc-t sfc-e', 'Invalid literal')),
           el('p', { class: 'sfc-m' }, 'Enter a valid SOQL date literal on the left to inspect its local and UTC boundaries.')
         );
         say(eTxt);
@@ -233,10 +233,10 @@ export function mountDatesTool(target: string | HTMLElement, options?: DatesMoun
         rightCard,
         div(
           'sfc-h',
-          el('h3', null, 'Resolved Query Window'),
+          el('h3', null, 'Resolved query window'),
           div(
             'sfc-r',
-            r.hasDstShift && span('sfc-t sfc-w', 'DST Shift'),
+            r.hasDstShift && span('sfc-t sfc-w', 'DST shift'),
             copyBtn('Copy literal', 'literal', () => r.normalized, say, d)
           )
         ),
@@ -245,7 +245,7 @@ export function mountDatesTool(target: string | HTMLElement, options?: DatesMoun
           span('sfc-hero-ic', icCalendar()),
           div(
             'sfc-hero-txt',
-            span('sfc-k', `${r.normalized}${r.operator !== '=' ? ` \u00B7 Operator ${r.operator}` : ''}`),
+            span('sfc-m sfc-mono', `${r.normalized}${r.operator !== '=' ? ` (${r.operator})` : ''}`),
             el('b', null, r.summary)
           )
         ),
@@ -253,7 +253,7 @@ export function mountDatesTool(target: string | HTMLElement, options?: DatesMoun
           'sfc-b',
           div(
             'sfc-h',
-            span('sfc-k', 'Timeline vs. Reference Date'),
+            span('sfc-k', 'Timeline vs. reference date'),
             span(
               `sfc-t ${r.operator !== '=' ? '' : r.includesReferenceDate ? 'sfc-o' : 'sfc-w'}`,
               r.operator !== '='
@@ -263,7 +263,7 @@ export function mountDatesTool(target: string | HTMLElement, options?: DatesMoun
           ),
           div(
             'sfc-dt-wrap',
-            div('sfc-dt-ref', span('sfc-dt-tag', `Ref \u00B7 ${refIso}`)),
+            div('sfc-dt-ref', span('sfc-dt-tag', `Reference: ${refIso}`)),
             el(
               'div',
               { class: 'sfc-dt-tr', 'aria-hidden': true },
@@ -280,14 +280,14 @@ export function mountDatesTool(target: string | HTMLElement, options?: DatesMoun
         div(
           'sfc-2',
           ...[
-            [`Local Start (${r.timeZone})`, r.startLocalFormatted],
-            [`Local End Excl. (${r.timeZone})`, r.endLocalFormatted],
-            ['UTC Start (>=)', r.startUtc],
-            ['UTC End Exclusive (<)', r.endUtc],
+            [`Local start (${r.timeZone})`, r.startLocalFormatted],
+            [`Local end excl. (${r.timeZone})`, r.endLocalFormatted],
+            ['UTC start (>=)', r.startUtc],
+            ['UTC end exclusive (<)', r.endUtc],
           ].map(([k, v]) => div('sfc-b', span('sfc-k', k), span('sfc-mono', v)))
         ),
-        codeCard('SOQL WHERE (Relative Literal)', r.whereLiteralClause!, true),
-        codeCard(`Equivalent Fixed Boundaries (${r.fieldType})`, r.whereFixedClause!),
+        codeCard('SOQL WHERE (relative literal)', r.whereLiteralClause!, true),
+        codeCard(`Equivalent fixed boundaries (${r.fieldType})`, r.whereFixedClause!),
         ...[...r.dstNotes, ...r.warnings].map((m) => msgBox('sfc-w', m)),
         ...r.notes.map((m) => msgBox('', m))
       );
@@ -330,7 +330,7 @@ export function mountDatesTool(target: string | HTMLElement, options?: DatesMoun
       'sfc-c',
       div(
         'sfc-h',
-        el('h3', null, 'SOQL Date Literal'),
+        el('h3', null, 'SOQL date literal'),
         div(
           'sfc-r',
           copyBtn('Share link', 'share link', () => urlState.buildShareUrl(payload()), say, d, false, icShare),
@@ -344,7 +344,7 @@ export function mountDatesTool(target: string | HTMLElement, options?: DatesMoun
       div('sfc-2', fld('Reference date ("today")', refInp), fld('Querying user timezone', tzSel)),
       div(
         'sfc-sub',
-        span('sfc-k', 'Org Calendar & SOQL Field Context'),
+        span('sfc-k', 'Org calendar & SOQL field context'),
         div('sfc-2', fld('Locale week starts on', wkSel), fld('Fiscal year starts', fySel)),
         div('sfc-2', fld('SOQL field API name', fldInp), fld('Field data type', tpSel))
       ),

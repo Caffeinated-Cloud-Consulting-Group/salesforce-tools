@@ -27,14 +27,16 @@
   ],
   "scripts": {
     "build": "node scripts/build.mjs",
+    "build:site": "node scripts/build-site.mjs",
+    "serve:site": "node scripts/serve-site.mjs",
     "demo": "node scripts/serve-demo.mjs",
     "size": "node scripts/check-size.mjs",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint src test scripts",
+    "lint": "eslint src test scripts site",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
-    "check": "npm run lint && npm run typecheck && npm test && npm run build && npm run size"
+    "check": "npm run lint && npm run typecheck && npm test && npm run build && npm run size && npm run build:site"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.10.2",

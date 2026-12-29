@@ -1,0 +1,96 @@
+<div class="container workspace-stage">
+{{toolSectionHtml}}
+</div>
+
+<section class="band-sequence" aria-labelledby="how-to-heading">
+  <div class="container">
+    <h2 id="how-to-heading">How to check a date literal</h2>
+    <ol class="sequence-grid cols-3">
+      <li class="sequence-step">
+        <span class="step-num" aria-hidden="true">1</span>
+        <h3>Choose a literal</h3>
+        <p>Pick from all 44 SOQL date literals, or enter one like <code>LAST_N_DAYS:30</code>. The tool takes one literal at a time.</p>
+      </li>
+      <li class="sequence-step">
+        <span class="step-num" aria-hidden="true">2</span>
+        <h3>Set the date</h3>
+        <p>Change the reference date to see another day's range. In Salesforce, the literal always uses the day the query runs.</p>
+      </li>
+      <li class="sequence-step">
+        <span class="step-num" aria-hidden="true">3</span>
+        <h3>Copy the filter</h3>
+        <p>Enter a field name and choose date or dateTime. Copy either the date literal filter or an equivalent fixed date range.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="section-block" aria-labelledby="format-heading">
+  <div class="container split-layout">
+    <div class="split-rail">
+      <h2 id="format-heading">Common SOQL date literals</h2>
+    </div>
+    <div class="split-main">
+      <table class="spec-table">
+        <thead>
+          <tr>
+            <th scope="col">Literal</th>
+            <th scope="col">Dates covered</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row"><code>LAST_N_DAYS:n</code></th>
+            <td>From n days ago through today</td>
+          </tr>
+          <tr>
+            <th scope="row"><code>NEXT_N_DAYS:n</code></th>
+            <td>The next n days, starting tomorrow</td>
+          </tr>
+          <tr>
+            <th scope="row"><code>N_DAYS_AGO:n</code></th>
+            <td>The single day n days ago</td>
+          </tr>
+          <tr>
+            <th scope="row"><code>LAST_N_MONTHS:n</code></th>
+            <td>The previous n full months, excluding this month</td>
+          </tr>
+          <tr>
+            <th scope="row"><code>THIS_QUARTER</code></th>
+            <td>The current calendar quarter</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section-block section-ruled" aria-labelledby="faq-heading">
+  <div class="container">
+    <h2 id="faq-heading">Common SOQL date literal questions</h2>
+    <div class="faq-columns">
+      <div class="faq-item">
+        <h3>Does LAST_N_DAYS include today in SOQL?</h3>
+        <p>Yes. <code>LAST_N_DAYS:1</code> includes yesterday and today. <code>LAST_90_DAYS</code> also includes today.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Does NEXT_N_DAYS include today?</h3>
+        <p>No. <code>NEXT_N_DAYS:n</code> and <code>NEXT_90_DAYS</code> start tomorrow.</p>
+      </div>
+      <div class="faq-item">
+        <h3>What day does THIS_WEEK start on in SOQL?</h3>
+        <p>It depends on the user's locale, or the org's locale if the user has none. Set the week start in the tool to match.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How do I use a date literal in a SOQL WHERE clause?</h3>
+        <p>Use an equals sign, as in <code>WHERE CreatedDate = LAST_N_DAYS:30</code>. Salesforce recommends <code>=</code> for matching a date range.</p>
+      </div>
+      <div class="faq-item">
+        <h3>What is the difference between LAST_MONTH and LAST_N_DAYS:30?</h3>
+        <p><code>LAST_MONTH</code> covers the whole previous calendar month. <code>LAST_N_DAYS:30</code> covers today and the 30 days before it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{{relatedToolsHtml}}

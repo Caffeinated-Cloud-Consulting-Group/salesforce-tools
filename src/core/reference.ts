@@ -39,7 +39,7 @@ export function createReferenceDrawer(cfg: ReferenceDrawerConfig): HTMLElement {
         span('sfc-ref-ic', icBook()),
         div('sfc-ref-titles', span('sfc-ref-title', cfg.title), span('sfc-ref-sub', cfg.subtitle))
       ),
-      div('sfc-ref-cta', span('sfc-t', 'Reference & Official Docs'), icChevron())
+      span('sfc-ref-cta', icChevron())
     ),
     div(
       'sfc-ref-body',
@@ -82,7 +82,7 @@ export function createReferenceDrawer(cfg: ReferenceDrawerConfig): HTMLElement {
       ),
       div(
         'sfc-ref-docs',
-        span('sfc-k', 'Official Salesforce Documentation'),
+        span('sfc-k', 'Official Salesforce documentation'),
         div(
           'sfc-ref-links',
           ...cfg.docs.map((doc) =>

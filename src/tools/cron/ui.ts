@@ -65,18 +65,18 @@ const FIELD_HINTS = [
 
 const CRON_REF: ReferenceDrawerConfig = {
   title: 'Salesforce Apex Scheduler Reference & Limits',
-  subtitle: 'At-a-glance token cheat sheet, governor limits & official Salesforce docs',
-  cheatTitle: 'Quick Token Cheat Sheet',
+  subtitle: 'Token cheat sheet, governor limits & official Salesforce docs',
+  cheatTitle: 'Token cheat sheet',
   cheats: [
     { token: 'Field order', meaning: 'Sec  Min  Hour  Day_of_month  Month  Day_of_week  [Year]' },
     { token: 'Sec & Min', meaning: 'Single number 0\u201359 only (no *, lists, or / steps)' },
-    { token: '?', meaning: 'Unused day \u2014 required on either Day of month OR Day of week' },
-    { token: '1 \u2013 7', meaning: '1 = Sunday through 7 = Saturday (or SUN\u2013SAT)' },
+    { token: '?', meaning: 'Unused day: required on either Day of month or Day of week' },
+    { token: '1\u20137', meaning: '1 = Sunday through 7 = Saturday (or SUN\u2013SAT)' },
     { token: 'L / LW', meaning: 'Last day of month / Last Mon\u2013Fri weekday of month' },
     { token: '15W', meaning: 'Nearest Mon\u2013Fri weekday to the 15th (never crosses months)' },
     { token: '6L / 2#1', meaning: 'Last Friday of month / 1st Monday of month (bare L = Sat)' },
   ],
-  gotchaTitle: 'Key Limits & Admin Gotchas',
+  gotchaTitle: 'Key limits & admin gotchas',
   gotchas: [
     {
       title: 'Max 100 active scheduled jobs per org',
@@ -84,7 +84,7 @@ const CRON_REF: ReferenceDrawerConfig = {
     },
     {
       title: 'At most 1 run per hour per cron job',
-      detail: 'A single cron string cannot run every 15 or 30 minutes \u2014 use the Sub-Hourly tab above to schedule 2 to 4 staggered hourly jobs.',
+      detail: 'A single cron string cannot run every 15 or 30 minutes. Use the Sub-Hourly tab above to schedule 2 to 4 staggered hourly jobs.',
     },
     {
       title: 'Evaluated in the scheduling user\u2019s timezone',
@@ -155,7 +155,7 @@ export function mountCronTool(target: string | HTMLElement, options?: CronMountO
     const jobInp = el('input', { type: 'text', value: 'Scheduled Job', spellcheck: false });
     const clsInp = el('input', { type: 'text', class: 'sfc-mono', value: 'MyScheduledClass', spellcheck: false });
     const presetsRow = div(
-      'sfc-r',
+      'sfc-p-strip',
       ...CRON_PRESETS.map((p) => btn(p.label, 'sfc-p', d, () => ((exprInp.value = p.expr), evaluate(true, true))))
     );
     const tokenStrip = el('div', { class: 'sfc-ct', role: 'group', 'aria-label': 'Cron fields' });
@@ -201,7 +201,7 @@ export function mountCronTool(target: string | HTMLElement, options?: CronMountO
 
       setKids(
         builderHead,
-        div('sfc-r', el('h3', null, 'Interactive Field Builder'), span('sfc-t', `${full} \u00B7 ${fi + 1}/7`)),
+        div('sfc-r', el('h3', null, 'Interactive field builder'), span('sfc-m', `${full} (${fi + 1}/7)`)),
         el('label', { class: 'sfc-cb-in' }, span(undefined, 'Token'), span('sfc-sr', ` (${full})`), fInp)
       );
 
@@ -284,22 +284,22 @@ export function mountCronTool(target: string | HTMLElement, options?: CronMountO
       [
         'System.schedule',
         'Schedules one job with your cron expression above (throws an exception if a job with this name is already scheduled).',
-        () => 'Anonymous Apex \u00B7 System.schedule',
+        () => 'Anonymous Apex: System.schedule',
       ],
       [
         'Safe Reschedule',
-        'Aborts any existing CronTrigger matching this Job Name before calling System.schedule \u2014 safe to re-run during deployments.',
-        () => 'Anonymous Apex \u00B7 Abort Existing + Reschedule',
+        'Aborts any existing CronTrigger matching this job name before calling System.schedule, making it safe to re-run during deployments.',
+        () => 'Anonymous Apex: Abort existing + reschedule',
       ],
       [
         'Sub-Hourly',
-        'Bypasses Salesforce\u2019s 1-run-per-hour cron limit by scheduling staggered hourly jobs across the hour for your Job Name and Apex Class.',
-        () => `Anonymous Apex \u00B7 Staggered Every ${subIv}m`,
+        'Works around Salesforce\u2019s 1-run-per-hour cron limit by scheduling staggered hourly jobs across the hour for your job name and Apex class.',
+        () => `Anonymous Apex: Staggered every ${subIv}m`,
       ],
       [
         'CronTrigger SOQL',
         'Queries CronTrigger and CronJobDetail to inspect live job state, TimeZoneSidKey, NextFireTime, and trigger count.',
-        () => 'SOQL Query \u00B7 CronTrigger Status & NextFireTime',
+        () => 'SOQL query: CronTrigger status & NextFireTime',
       ],
     ];
 
@@ -352,7 +352,7 @@ export function mountCronTool(target: string | HTMLElement, options?: CronMountO
       }
     });
 
-    const subRow = div('sfc-r', span('sfc-m', 'Cadence:'), bSub15, bSub30, customMinSel);
+    const subRow = div('sfc-r', span('sfc-m', 'Cadence:'), div('sfc-seg', bSub15, bSub30), customMinSel);
 
     const soqlMatchSel = el(
       'select',
@@ -400,7 +400,7 @@ export function mountCronTool(target: string | HTMLElement, options?: CronMountO
       setKids(
         tokenStrip,
         ...FIELD_ORDER.map((f, i) => {
-          const v = last.parse.fields[f] || '\u2014', [sh, fl] = FL[i];
+          const v = last.parse.fields[f] || '-', [sh, fl] = FL[i];
           return put(
             btn('', `sfc-ck${errF.has(f) ? ' sfc-e' : ''}`, d, () => showB && ((fi = i), renderTokens(), renderBuilder()), {
               'aria-pressed': showB ? fi === i : null,
@@ -447,14 +447,14 @@ export function mountCronTool(target: string | HTMLElement, options?: CronMountO
         summaryBox,
         div(
           'sfc-h',
-          el('h3', null, 'Schedule Summary'),
-          span(`sfc-t ${parsed.ok ? 'sfc-o' : 'sfc-e'}`, parsed.ok ? 'Valid Apex Cron' : 'Invalid Expression')
+          el('h3', null, 'Schedule summary'),
+          span(`sfc-t ${parsed.ok ? 'sfc-o' : 'sfc-e'}`, parsed.ok ? 'Valid Apex cron' : 'Invalid expression')
         ),
         parsed.ok
           ? div(
               'sfc-hero',
               span('sfc-hero-ic', icClock()),
-              div('sfc-hero-txt', span('sfc-k', 'Human-Readable Schedule'), el('b', null, desc))
+              div('sfc-hero-txt', el('b', null, desc))
             )
           : el('p', { class: 'sfc-m' }, 'Resolve the highlighted field error on the left to preview upcoming fire times.')
       );
@@ -474,7 +474,7 @@ export function mountCronTool(target: string | HTMLElement, options?: CronMountO
                   'li',
                   { class: 'sfc-ci sfc-h' },
                   div('sfc-r', span('sfc-cidx', `#${idx + 1}`), span('sfc-mono', r.localFormatted)),
-                  div('sfc-r', span('sfc-m', r.weekday), span('sfc-t', r.offsetLabel), r.dstNote && span('sfc-t sfc-w', r.dstNote))
+                  div('sfc-r', span('sfc-m', r.weekday), span('sfc-m sfc-mono', r.offsetLabel), r.dstNote && span('sfc-t sfc-w', r.dstNote))
                 )
               )
             )
@@ -502,7 +502,7 @@ export function mountCronTool(target: string | HTMLElement, options?: CronMountO
       showP &&
       div(
         'sfc-c sfc-cp-bar',
-        div('sfc-h', el('h3', null, 'Common Salesforce Presets'), span('sfc-m', 'Pick a template, then fine-tune any field below')),
+        div('sfc-h', el('h3', null, 'Common Salesforce presets'), span('sfc-m', 'Pick a template, then fine-tune any field below')),
         presetsRow
       );
 
@@ -511,7 +511,7 @@ export function mountCronTool(target: string | HTMLElement, options?: CronMountO
       'sfc-c sfc-cron-left',
       div(
         'sfc-h',
-        el('h3', null, 'Apex Cron Expression'),
+        el('h3', null, 'Apex cron expression'),
         div(
           'sfc-r',
           copyBtn('Copy cron', 'cron expression', curExpr, say, d),
@@ -531,7 +531,7 @@ export function mountCronTool(target: string | HTMLElement, options?: CronMountO
       summaryBox,
       div(
         'sfc-sub',
-        el('h3', null, 'Upcoming Fire Times'),
+        el('h3', null, 'Upcoming fire times'),
         div('sfc-2', fld('Scheduling user timezone', tzSel), fld('Preview count', runsSel)),
         runsBox
       )
@@ -540,7 +540,7 @@ export function mountCronTool(target: string | HTMLElement, options?: CronMountO
     // Row 3: Full-width 4-Tab Apex & CronTrigger Snippets card
     const snippetsCard = div(
       'sfc-c sfc-cron-snippets',
-      el('h3', null, 'Apex & CronTrigger Snippets'),
+      el('h3', null, 'Apex & CronTrigger snippets'),
       apexTabs,
       tabPanel
     );

@@ -7,7 +7,7 @@ const ROOT = resolve(process.cwd());
 
 function walkFiles(dir: string, out: string[] = []): string[] {
   for (const entry of readdirSync(dir)) {
-    if (['node_modules', '.git', 'dist', 'playwright-report', 'test-results'].includes(entry)) continue;
+    if (['node_modules', '.git', 'dist', '_site', 'playwright-report', 'test-results'].includes(entry)) continue;
     const full = join(dir, entry);
     const st = statSync(full);
     if (st.isDirectory()) walkFiles(full, out);
@@ -57,8 +57,9 @@ describe('public repository security, privacy, and architecture hygiene', () => 
     }
   });
 
-  it('contains zero private org domains, secrets, local user paths, or excluded cron hashes', () => {
+  it('contains zero private org domains, secrets, local user paths, personal names, or excluded cron hashes', () => {
     const EXCLUDED_CRON_SHA256 = '329652c3c59edc4f3a4e9dc279ba260d8cc71abc422e5ad26b9547d025344b46';
+    const EXCLUDED_NAME_SHA256 = '6587152bbd1b6459ef8846025181ed73909115bed32e006b70bf7304404f2e9e';
     const CRON_6_CANDIDATE_RE = /\b\d{1,2}\s+\d{1,2}\s+\d{1,2}\s+[A-Za-z0-9*,/?#-]+\s+[A-Za-z0-9*,/?#-]+\s+[A-Za-z0-9*,/?#-]+/g;
 
     for (const file of allRepoFiles) {
@@ -71,6 +72,12 @@ describe('public repository security, privacy, and architecture hygiene', () => 
         const norm = candidate.trim().toUpperCase().split(/\s+/).join(' ');
         const digest = createHash('sha256').update('c3g-hygiene-v1:' + norm).digest('hex');
         expect(digest, `Excluded cron schedule found in ${rel}`).not.toBe(EXCLUDED_CRON_SHA256);
+      }
+
+      const words = new Set((content.match(/[A-Za-z]{4,}/g) ?? []).map((w) => w.toUpperCase()));
+      for (const word of words) {
+        const digest = createHash('sha256').update('c3g-name-hygiene-v1:' + word).digest('hex');
+        expect(digest, `Excluded personal name attribution found in ${rel}`).not.toBe(EXCLUDED_NAME_SHA256);
       }
       expect(/C:\\Users\\/i.test(content), `Local Windows path leaked in ${rel}`).toBe(false);
 

@@ -1,34 +1,31 @@
 .sfc-root .sfc-id-pri {
-  background: color-mix(in srgb, var(--a) 7%, var(--s));
-  border-color: color-mix(in srgb, var(--a) 28%, var(--b));
+  background: var(--ah);
 }
 .sfc-root .sfc-id-v {
   display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
-  font: 650 1.12em/1.45 var(--f);
+  font: 600 1rem/1.45 var(--f);
   letter-spacing: 0.02em;
 }
 .sfc-root .sfc-id-g {
   padding: 2px 5px;
   margin-right: 4px;
-  border-radius: 6px;
-  background: color-mix(in srgb, currentColor 4.5%, transparent);
-  border-bottom: 2px solid color-mix(in srgb, currentColor 16%, transparent);
+  border-radius: 5px;
+  background: color-mix(in srgb, currentColor 5%, transparent);
 }
 .sfc-root .sfc-id-s {
   display: inline-block;
   padding: 2px 7px;
-  border-radius: 6px;
+  border-radius: 5px;
   font-weight: 700;
-  background: color-mix(in srgb, var(--a) 15%, var(--s));
-  border: 1px solid color-mix(in srgb, var(--a) 55%, var(--b));
+  background: color-mix(in srgb, var(--a) 16%, var(--s));
 }
 .sfc-root .sfc-id-ch {
-  letter-spacing: 0.07em;
+  letter-spacing: 0.06em;
 }
 .sfc-root .sfc-id-up {
-  font-weight: 800;
+  font-weight: 700;
   padding: 0 2px;
   border-radius: 3px;
   background: color-mix(in srgb, var(--a) 18%, transparent);
@@ -36,20 +33,14 @@
 }
 .sfc-root .sfc-tw {
   overflow-x: auto;
-  border: 1px solid var(--b);
-  border-radius: 11px;
-  background: var(--s);
 }
 .sfc-root .sfc-id-tbl {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.82em;
-}
-.sfc-root .sfc-id-tbl thead {
-  background: color-mix(in srgb, currentColor 3.2%, transparent);
+  font-size: 0.84375rem;
 }
 .sfc-root .sfc-id-tbl :is(th, td) {
-  padding: 8px 10px;
+  padding: 8px 10px 8px 0;
   text-align: left;
   border-bottom: 1px solid var(--b);
   vertical-align: middle;
