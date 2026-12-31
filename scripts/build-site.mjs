@@ -36,9 +36,6 @@ function renderTemplate(template, slots, label) {
   return rendered;
 }
 
-const ARROW_SVG =
-  '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8h9"/><path d="M8.5 4l4 4-4 4"/></svg>';
-
 function canonicalUrl(slug) {
   if (!slug.startsWith('/') || (!slug.endsWith('/') && slug !== '/404.html')) {
     throw new Error(`Invalid page slug "${slug}"`);
@@ -51,28 +48,43 @@ function renderToolSheet(toolPage) {
     `      <div class="tool-sheet" data-world="${escHtml(toolPage.key)}">`,
     `        <h3>${escHtml(toolPage.cardTitle)}</h3>`,
     `        <p>${toolPage.cardDescriptionHtml}</p>`,
-    `        <a class="btn btn-sheet" href="${escHtml(toolPage.slug)}">${escHtml(toolPage.cardLinkLabel)}${ARROW_SVG}</a>`,
+    `        <a class="btn btn-sheet" href="${escHtml(toolPage.slug)}">${escHtml(toolPage.cardLinkLabel)}</a>`,
     '      </div>',
   ].join('\n');
 }
 
 function renderHeaderNav(currentPage) {
   const items = [
-    ...TOOL_PAGES.map((t) => ({
-      label: t.navLabel,
-      href: t.slug,
-      current: currentPage.key === t.key,
-    })),
     {
-      label: 'C3G home',
-      href: SITE.mainSiteUrl,
+      label: 'Services',
+      href: `${SITE.mainSiteUrl}#services`,
       current: false,
+      activeSection: false,
+    },
+    {
+      label: 'Approach',
+      href: `${SITE.mainSiteUrl}#approach`,
+      current: false,
+      activeSection: false,
+    },
+    {
+      label: 'Tools',
+      href: '/',
+      current: currentPage.key === 'index',
+      activeSection: currentPage.key !== '404',
+    },
+    {
+      label: 'Contact',
+      href: SITE.contactUrl,
+      current: false,
+      activeSection: false,
     },
   ];
   return items
     .map((item) => {
       const aria = item.current ? ' aria-current="page"' : '';
-      return `        <a href="${escHtml(item.href)}"${aria}>${escHtml(item.label)}</a>`;
+      const activeAttr = item.activeSection ? ' data-active="true"' : '';
+      return `        <a href="${escHtml(item.href)}"${aria}${activeAttr}>${escHtml(item.label)}</a>`;
     })
     .join('\n');
 }
@@ -109,7 +121,7 @@ function renderOpening(page) {
   const crumbHtml = page.indexable ? `\n      ${renderBreadcrumbs(page, false)}` : '';
   const actionsHtml =
     page.key === '404'
-      ? `\n      <div class="workspace-actions"><a class="btn btn-primary" href="/">View all Salesforce tools${ARROW_SVG}</a></div>`
+      ? '\n      <div class="workspace-actions"><a class="btn btn-primary" href="/">View all Salesforce tools</a></div>'
       : '';
 
   return [
@@ -151,7 +163,7 @@ function renderCtaSection(page) {
     '      <div class="container">',
     '        <div class="cta-card">',
     `          <h2 id="cta-heading">${escHtml(page.ctaText)}</h2>`,
-    `          <a class="btn btn-cta" href="${escHtml(SITE.contactUrl)}">${escHtml(SITE.ctaButtonLabel)}${ARROW_SVG}</a>`,
+    `          <a class="btn btn-cta" href="${escHtml(SITE.contactUrl)}">${escHtml(SITE.ctaButtonLabel)}</a>`,
     '        </div>',
     '      </div>',
     '    </section>',
@@ -206,7 +218,7 @@ function buildJsonLd(page) {
     graph.push({
       '@type': 'CollectionPage',
       '@id': `${canonical}#collection`,
-      name: SITE.brandWordmark,
+      name: SITE.collectionName,
       url: canonical,
       description: page.description,
       inLanguage: 'en',
@@ -394,7 +406,6 @@ for (const page of PAGES) {
       jsonLdHtml: buildJsonLd(page),
       themeKey: escHtml(themeKey),
       pageFormat: escHtml(pageFormat),
-      brandAriaCurrent: page.key === 'index' ? ' aria-current="page"' : '',
       headerLogoPath: escHtml(SITE.headerLogoPath),
       brandWordmark: escHtml(SITE.brandWordmark),
       headerNavHtml: renderHeaderNav(page),
@@ -404,6 +415,8 @@ for (const page of PAGES) {
       bottomBreadcrumbHtml,
       footerCopyright: escHtml(SITE.footerCopyright),
       mainSiteUrl: escHtml(SITE.mainSiteUrl),
+      servicesUrl: escHtml(`${SITE.mainSiteUrl}#services`),
+      contactUrl: escHtml(SITE.contactUrl),
       repoUrl: escHtml(SITE.repoUrl),
       footerNote: escHtml(SITE.footerNote),
       widgetScriptHtml,

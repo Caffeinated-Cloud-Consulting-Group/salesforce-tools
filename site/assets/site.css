@@ -65,9 +65,10 @@
 
 :root {
   color-scheme: light;
-  /* Crisp Gallery Daylight + Deep Cloud Marine + Chromatic Color-Blocking (Zero beige, zero dark neon) */
+  /* Synced 1:1 with live caffeinatedcloudconsultinggroup.com tokens */
   --bg: #F7FAFD;
   --surface: #FFFFFF;
+  --header-bg: #0A1E38;
   --marine: #0C2340;
   --marine-deep: #07172B;
   --ink: #0C2340;
@@ -114,10 +115,10 @@
   --text-body: 1rem;        /* 16px — all prose, lists, h3 subheadings, buttons, table cells */
   --text-sm: 0.875rem;      /* 14px — nav, breadcrumbs, footer, sentence-case table headers (>= 13px floor) */
 
-  --radius-lg: 16px;
   --radius-md: 12px;
   --radius-sm: 9px;
-  --content: 1080px;
+  --container-max: 1080px;
+  --container-pad: 18px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -166,7 +167,7 @@ body {
   font-family: var(--font-sans);
   font-size: var(--text-body);
   font-variant-numeric: tabular-nums;
-  line-height: 1.65;
+  line-height: 1.625;
   overflow-x: clip;
 }
 
@@ -194,7 +195,7 @@ main {
   z-index: 100;
   padding: 10px 16px;
   border-radius: var(--radius-sm);
-  background: var(--marine);
+  background: var(--header-bg);
   border: 2px solid var(--marigold);
   color: #FFFFFF;
   font-weight: 700;
@@ -208,13 +209,13 @@ main {
   outline-offset: 2px;
 }
 
-/* Container */
+/* Container — matches Carrd 90rem outer width (1080px <= 1680px, 1440px > 1680px) & 1.5rem horizontal padding */
 .container {
   box-sizing: border-box;
   width: 100%;
-  max-width: calc(var(--content) + 48px);
+  max-width: var(--container-max);
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 var(--container-pad);
 }
 
 /* Focus visibility */
@@ -232,16 +233,12 @@ main {
   border-radius: 6px;
 }
 
-/* Single-Line Header (Transparent at y=0 over Hero on /, Deep Marine on Workspaces) */
+/* Header Bar — Pixel-synced to live caffeinatedcloudconsultinggroup.com (#container01) */
 .site-header {
   position: relative;
   z-index: 20;
-  background-color: var(--marine);
+  background-color: var(--header-bg);
   color: #FFFFFF;
-}
-
-body[data-format="hero"] .site-header {
-  background-color: transparent;
 }
 
 .header-inner {
@@ -250,19 +247,20 @@ body[data-format="hero"] .site-header {
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  min-height: 60px;
+  min-height: 50px;
+  padding-top: 9px;
+  padding-bottom: 9px;
 }
 
-/* Brand wordmark carries noticeably stronger presence (20px ExtraBold) than menu links (14px SemiBold) */
 .site-brand {
   display: inline-flex;
   align-items: center;
   gap: 11px;
-  min-height: 40px;
   color: #FFFFFF;
   font-weight: 800;
   font-size: 1.25rem;
-  letter-spacing: -0.03em;
+  line-height: 1;
+  letter-spacing: -0.025em;
   text-decoration: none;
   white-space: nowrap;
   flex-shrink: 0;
@@ -270,7 +268,7 @@ body[data-format="hero"] .site-header {
 }
 
 .site-brand:hover {
-  opacity: 0.9;
+  opacity: 0.92;
 }
 
 .site-brand img {
@@ -284,19 +282,21 @@ body[data-format="hero"] .site-header {
   display: flex;
   flex-wrap: nowrap;
   align-items: center;
-  gap: 6px;
+  justify-content: flex-end;
+  gap: 24px;
 }
 
 .site-nav a {
   box-sizing: border-box;
   display: inline-flex;
   align-items: center;
-  min-height: 38px;
-  padding: 6px 12px;
+  min-height: 32px;
+  padding: 4px 0;
   color: #D2E3F5;
   font-size: var(--text-sm);
   font-weight: 600;
-  line-height: 1.2;
+  line-height: 1.5;
+  letter-spacing: 0;
   text-decoration: none;
   white-space: nowrap;
   transition: color 160ms var(--ease);
@@ -306,51 +306,45 @@ body[data-format="hero"] .site-header {
   color: #FFFFFF;
 }
 
+.site-nav a[data-active="true"],
 .site-nav a[aria-current="page"] {
   color: #FFFFFF;
-  font-weight: 700;
   text-decoration: underline;
   text-decoration-color: var(--marigold);
-  text-decoration-thickness: 2.5px;
-  text-underline-offset: 8px;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
 }
 
-/* 1. Hero-Led Format (Tools Home / — Bleeds seamlessly to y = 0 behind borderless header) */
+/* 1. Hero-Led Format (Tools Home / — Clean 160deg Marine-Cerulean stage matching Carrd #intro) */
 .hero-stage {
-  margin-top: -60px;
-  padding-top: 108px;
-  padding-bottom: 118px;
-  background:
-    radial-gradient(640px 320px at 85% 15%, rgba(56, 189, 248, 0.24), transparent 70%),
-    radial-gradient(560px 280px at 15% 88%, rgba(251, 191, 36, 0.16), transparent 70%),
-    linear-gradient(160deg, #081C36 0%, #0C2B53 52%, #0B4DA3 100%);
+  padding: 68px 0 72px;
+  background-color: #081C36;
+  background-image: linear-gradient(160deg, #081C36 0%, #0B4DA3 100%);
   color: #FFFFFF;
   text-align: center;
 }
 
 .hero-stage h1 {
-  margin: 0 auto 18px;
+  margin: 0 auto 14px;
   max-width: 17ch;
   font-weight: 800;
-  font-size: clamp(2.65rem, 5.5vw, 4.4rem);
+  font-size: clamp(2.5rem, 5.5vw, 4.375rem);
   line-height: 1.02;
-  letter-spacing: -0.038em;
+  letter-spacing: -0.035em;
   color: #FFFFFF;
 }
 
 .hero-sub {
   margin: 0 auto;
-  max-width: 52ch;
+  max-width: 54ch;
   font-size: var(--text-body);
-  line-height: 1.65;
+  line-height: 1.625;
   color: #D7E8FA;
 }
 
-/* Wide 3-Column Color-Blocked Tool Stage Rising Above the Fold on / */
+/* 3-Column Color-Blocked Tool Stage on / (Flat horizontal separation matching Carrd section rhythm) */
 .stage-tools {
-  position: relative;
-  z-index: 5;
-  margin-top: -64px;
+  margin-top: 44px;
 }
 
 .section-404-tools {
@@ -359,7 +353,7 @@ body[data-format="hero"] .site-header {
 
 .sheet-grid {
   display: grid;
-  gap: 22px;
+  gap: 21px;
 }
 
 .grid-3 {
@@ -378,15 +372,15 @@ body[data-format="hero"] .site-header {
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  padding: 28px;
-  border-radius: var(--radius-lg);
+  padding: 26px 24px;
+  border-radius: var(--radius-md);
   background-color: var(--sheet-bg);
   color: var(--sheet-ink);
   transition: transform 180ms var(--ease);
 }
 
 .tool-sheet:hover {
-  transform: translateY(-3px);
+  transform: translateY(-2px);
 }
 
 .tool-sheet[data-world="cron"] {
@@ -413,25 +407,24 @@ body[data-format="hero"] .site-header {
 .tool-sheet h3 {
   margin: 0 0 10px;
   font-size: var(--text-body);
-  font-weight: 800;
-  line-height: 1.35;
+  font-weight: 700;
+  line-height: 1.375;
   letter-spacing: -0.015em;
   color: var(--sheet-ink);
 }
 
 .tool-sheet p {
   flex: 1;
-  margin: 0 0 24px;
+  margin: 0 0 22px;
   max-width: 48ch;
   font-size: var(--text-body);
-  line-height: 1.62;
+  line-height: 1.625;
   color: var(--sheet-ink);
-  opacity: 0.88;
 }
 
-/* 2. Immediate Utility Workspace Format (Tool Pages & 404 — Zero Hero Banner!) */
+/* 2. Immediate Utility Workspace Format (Tool Pages & 404) */
 .workspace-head {
-  padding-top: 20px;
+  padding-top: 22px;
   padding-bottom: 20px;
 }
 
@@ -449,7 +442,7 @@ body[data-format="hero"] .site-header {
   margin: 0;
   max-width: 64ch;
   font-size: var(--text-body);
-  line-height: 1.65;
+  line-height: 1.625;
   color: var(--body);
 }
 
@@ -462,14 +455,18 @@ body[data-format="hero"] .site-header {
   padding-bottom: 8px;
 }
 
-/* Breadcrumbs (Top of workspace on tool pages, quiet bottom directory bar on /) */
+/* Breadcrumbs */
 .breadcrumb {
   margin-bottom: 10px;
 }
 
 .breadcrumb-bottom {
-  margin-top: 48px;
+  margin-top: 32px;
   margin-bottom: 0;
+}
+
+.breadcrumb-bottom ol {
+  justify-content: center;
 }
 
 .breadcrumb ol {
@@ -516,15 +513,14 @@ body[data-format="hero"] .site-header {
   font-weight: 600;
 }
 
-/* Buttons (1rem / --text-body scale, brisk explicit transitions) */
+/* Buttons — Clean text-only labels & 9px radius matching live Carrd buttons */
 .btn {
   box-sizing: border-box;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 10px 18px;
+  min-height: 45px;
+  padding: 10px 22px;
   border-radius: var(--radius-sm);
   font-family: var(--font-sans);
   font-weight: 700;
@@ -533,13 +529,7 @@ body[data-format="hero"] .site-header {
   text-decoration: none;
   cursor: pointer;
   white-space: nowrap;
-  transition: transform 160ms var(--ease), background-color 160ms var(--ease);
-}
-
-.btn svg {
-  width: 15px;
-  height: 15px;
-  flex-shrink: 0;
+  transition: background-color 160ms var(--ease), transform 160ms var(--ease);
 }
 
 .btn-sheet {
@@ -550,7 +540,6 @@ body[data-format="hero"] .site-header {
 
 .btn-sheet:hover {
   background-color: var(--sheet-hover);
-  transform: translateY(-1px);
 }
 
 .btn-primary {
@@ -560,24 +549,23 @@ body[data-format="hero"] .site-header {
 
 .btn-primary:hover {
   background-color: var(--theme-hover);
-  transform: translateY(-1px);
 }
 
-/* Below-the-Fold Stage 1: Full-Bleed Sunlit Chromatic 1-2-3 Sequence Band (Zero nested cards) */
+/* Below-the-Fold Stage 1: Full-Bleed Chromatic 1-2-3 Band (Matches Carrd #approach-section + #process) */
 .band-sequence {
-  margin-top: 64px;
-  padding: 52px 0;
+  margin-top: 56px;
+  padding: 48px 0 52px;
   background-color: var(--theme-sheet);
   color: var(--theme-ink);
 }
 
 .band-sequence h2,
 .section-block h2 {
-  margin: 0 0 28px;
+  margin: 0 0 24px;
   font-size: var(--text-heading);
   font-weight: 800;
-  line-height: 1.2;
-  letter-spacing: -0.025em;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
   color: var(--ink);
 }
 
@@ -586,7 +574,7 @@ body[data-format="hero"] .site-header {
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 28px 36px;
+  gap: 0;
 }
 
 .cols-3 {
@@ -598,34 +586,44 @@ body[data-format="hero"] .site-header {
 }
 
 .sequence-step {
-  padding-right: 16px;
-  border-right: 1px solid var(--theme-rule);
+  padding-right: 24px;
+}
+
+.sequence-step + .sequence-step {
+  padding-left: 24px;
+  border-left: 1px solid var(--theme-rule);
 }
 
 .sequence-step:last-child {
-  border-right: none;
   padding-right: 0;
 }
 
+/* Inline 24x24 outlined circle step badge matching Carrd #text07 mark */
 .step-num {
+  box-sizing: border-box;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
-  margin-bottom: 12px;
+  width: 24px;
+  height: 24px;
+  margin-right: 8px;
+  border: 2px solid var(--theme-accent);
   border-radius: 50%;
-  background-color: var(--theme-accent);
-  color: #FFFFFF;
+  background-color: transparent;
+  color: var(--theme-accent);
   font-size: var(--text-sm);
-  font-weight: 800;
+  font-weight: 700;
+  line-height: 1;
+  vertical-align: -1px;
+  flex-shrink: 0;
 }
 
 .sequence-step h3 {
-  margin: 0 0 6px;
+  margin: 0 0 8px;
   font-size: var(--text-body);
   font-weight: 700;
-  line-height: 1.35;
+  line-height: 1.375;
+  letter-spacing: -0.015em;
   color: var(--theme-ink);
 }
 
@@ -633,25 +631,24 @@ body[data-format="hero"] .site-header {
   margin: 0;
   max-width: 46ch;
   font-size: var(--text-body);
-  line-height: 1.65;
+  line-height: 1.625;
   color: var(--theme-ink);
-  opacity: 0.88;
 }
 
-/* Below-the-Fold Stage 2: Asymmetric Editorial Reference Split (Zero outer box cage) */
+/* Below-the-Fold Stage 2: Reference Split & Open Table (Matches Carrd #table01) */
 .section-block {
-  margin-top: 64px;
+  margin-top: 56px;
 }
 
 .section-ruled {
-  padding-top: 56px;
+  padding-top: 48px;
   border-top: 1px solid var(--rule);
 }
 
 .split-layout {
   display: grid;
-  grid-template-columns: 280px minmax(0, 1fr);
-  gap: 24px 48px;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 24px 44px;
   align-items: start;
 }
 
@@ -670,7 +667,7 @@ body[data-format="hero"] .site-header {
 .syntax-line code {
   display: inline-block;
   padding: 8px 12px;
-  border-radius: 8px;
+  border-radius: 6px;
   background-color: var(--theme-well);
   white-space: normal;
   overflow-wrap: anywhere;
@@ -679,16 +676,13 @@ body[data-format="hero"] .site-header {
 .spec-table {
   width: 100%;
   border-collapse: collapse;
-  border-top: 1.5px solid var(--ink);
-  border-bottom: 1px solid var(--rule);
   text-align: left;
   font-size: var(--text-body);
 }
 
 .spec-table th,
 .spec-table td {
-  padding: 13px 16px 13px 0;
-  border-bottom: 1px solid var(--rule);
+  padding: 15px 20px 15px 0;
   vertical-align: top;
   overflow-wrap: break-word;
 }
@@ -698,11 +692,18 @@ body[data-format="hero"] .site-header {
   padding-right: 0;
 }
 
-/* Sentence-case column headers (zero ALL CAPS micro-labels) */
 .spec-table thead th {
+  padding-top: 0;
+  padding-bottom: 11px;
+  border-bottom: 2px solid var(--rule);
   font-size: var(--text-sm);
-  font-weight: 700;
+  font-weight: 600;
   color: var(--muted);
+}
+
+.spec-table tbody tr + tr th,
+.spec-table tbody tr + tr td {
+  border-top: 1px solid rgba(214, 225, 236, 0.65);
 }
 
 .spec-table tbody th {
@@ -711,28 +712,23 @@ body[data-format="hero"] .site-header {
   width: 36%;
 }
 
-.spec-table tbody tr:last-child th,
-.spec-table tbody tr:last-child td {
-  border-bottom: none;
-}
-
-/* Below-the-Fold Stage 3: Focused 2-Column Q&A (Zero [Q] badge boxes) */
+/* Below-the-Fold Stage 3: Focused 2-Column Q&A */
 .faq-columns {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 28px 44px;
+  gap: 26px 40px;
 }
 
 .faq-item {
-  padding-bottom: 22px;
-  border-bottom: 1px solid var(--rule);
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(214, 225, 236, 0.75);
 }
 
 .faq-item h3 {
   margin: 0 0 8px;
   font-size: var(--text-body);
   font-weight: 700;
-  line-height: 1.4;
+  line-height: 1.375;
   color: var(--ink);
 }
 
@@ -740,17 +736,17 @@ body[data-format="hero"] .site-header {
   margin: 0;
   max-width: 60ch;
   font-size: var(--text-body);
-  line-height: 1.65;
+  line-height: 1.625;
   color: var(--body);
 }
 
-/* Code & Strong tokens */
+/* Code & Strong tokens (Matches Carrd inline code pill) */
 :where(.workspace-intro, .tool-sheet, .sequence-step, .spec-table, .faq-item, .noscript) code {
   font-family: var(--font-mono);
   font-size: var(--text-sm);
-  padding: 2px 6px;
-  border-radius: 5px;
-  background-color: rgba(12, 35, 64, 0.06);
+  padding: 2px 7px;
+  border-radius: 4px;
+  background-color: rgba(144, 144, 144, 0.2);
   color: var(--ink);
   overflow-wrap: anywhere;
 }
@@ -775,17 +771,16 @@ body[data-format="hero"] .site-header {
   font-size: var(--text-body);
 }
 
-/* Closing Deep Cloud Marine Stage (Zero eyebrow pill, one headline, one primary action) */
+/* Closing Deep Marine Card (Matches Carrd #contact-section 155deg gradient & 12px radius) */
 .cta-stage {
-  margin-top: 72px;
+  margin-top: 56px;
 }
 
 .cta-card {
-  padding: 36px 40px;
-  border-radius: var(--radius-lg);
-  background:
-    radial-gradient(340px 220px at 92% 18%, rgba(56, 189, 248, 0.22), transparent 72%),
-    linear-gradient(155deg, var(--marine-deep) 0%, var(--marine) 60%, #0E386B 100%);
+  padding: 40px 36px;
+  border-radius: var(--radius-md);
+  background-color: var(--marine-deep);
+  background-image: linear-gradient(155deg, #07172B 0%, #0E386B 100%);
   color: #FFFFFF;
   display: flex;
   flex-wrap: wrap;
@@ -800,73 +795,81 @@ body[data-format="hero"] .site-header {
   font-size: var(--text-heading);
   font-weight: 800;
   line-height: 1.25;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
   color: #FFFFFF;
 }
 
 .btn-cta {
   min-height: 48px;
-  padding: 12px 22px;
+  padding: 12px 24px;
   background-color: var(--marigold);
   color: var(--marine-deep);
 }
 
 .btn-cta:hover {
   background-color: var(--marigold-hover);
-  transform: translateY(-1px);
 }
 
-/* Footer */
+/* Footer — Centered below container-width #D6E1EC divider, matching Carrd #divider02 + #footer */
 .site-footer {
-  margin-top: 64px;
-  border-top: 1px solid var(--rule);
-  padding: 28px 0 40px;
+  margin-top: 48px;
+  padding-bottom: 36px;
   color: var(--muted);
   font-size: var(--text-sm);
+  text-align: center;
 }
 
-.footer-top {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px 24px;
+.footer-inner {
+  border-top: 1px solid var(--rule);
+  padding-top: 24px;
 }
 
 .footer-copy {
   margin: 0;
-  color: var(--ink);
-  font-weight: 700;
+  color: var(--muted);
+  font-weight: 600;
+  line-height: 1.5;
 }
 
 .footer-nav {
+  margin-top: 2px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px 20px;
+  justify-content: center;
+  gap: 2px 6px;
+  font-weight: 600;
+  line-height: 1.5;
 }
 
 .footer-nav a {
   display: inline-flex;
   align-items: center;
-  min-height: 28px;
-  color: var(--sky-accent);
+  min-height: 26px;
+  color: var(--muted);
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 3px;
+  transition: color 160ms var(--ease);
 }
 
 .footer-nav a:hover {
   color: var(--ink);
 }
 
-.footer-note {
-  margin: 10px 0 0;
+.footer-dot {
   color: var(--muted);
-  line-height: 1.55;
 }
 
-/* Interactive Workbench Theme (Inherits Plus Jakarta Sans + IBM Plex Mono + Page Color World) */
+.footer-note {
+  margin: 8px auto 0;
+  max-width: 60ch;
+  color: var(--muted);
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+/* Interactive Workbench Theme */
 .tool {
   margin-top: 0;
 }
@@ -885,7 +888,7 @@ body[data-format="hero"] .site-header {
   --sfc-error: #B91C1C;
   --sfc-warn: #B45309;
   --sfc-ok: #0A7253;
-  --sfc-radius: 14px;
+  --sfc-radius: 12px;
   --sfc-gap: 14px;
   width: 100%;
   max-width: 100%;
@@ -893,7 +896,7 @@ body[data-format="hero"] .site-header {
 }
 
 #sf-cron.tool-mount {
-  min-height: 1209px;
+  min-height: 1238px;
 }
 
 #sf-id.tool-mount {
@@ -916,7 +919,82 @@ body[data-format="hero"] .site-header {
   }
 }
 
-/* Responsive Breakpoints */
+/* Large Desktop (>1680px) — Matches Carrd's 12pt (16px) 90rem = 1440px container & 68px header scale */
+@media (min-width: 1681px) {
+  :root {
+    --container-max: 1440px;
+    --container-pad: 24px;
+    --text-heading: 1.875rem;
+    --text-body: 1.125rem;
+    --text-sm: 1rem;
+    --radius-md: 16px;
+    --radius-sm: 12px;
+  }
+
+  .header-inner {
+    min-height: 68px;
+    padding-top: 13px;
+    padding-bottom: 13px;
+  }
+
+  .site-brand {
+    gap: 15px;
+    font-size: 1.66rem;
+  }
+
+  .site-brand img {
+    width: 38px;
+    height: 41px;
+  }
+
+  .site-nav {
+    gap: 32px;
+  }
+
+  .site-nav a {
+    font-size: 1.125rem;
+  }
+
+  .hero-stage {
+    padding: 92px 0 96px;
+  }
+
+  .hero-stage h1 {
+    font-size: 5.25rem;
+  }
+
+  .tool-sheet {
+    padding: 32px 30px;
+  }
+
+  .btn {
+    min-height: 52px;
+    padding: 12px 26px;
+  }
+
+  .btn-cta {
+    min-height: 56px;
+    padding: 14px 28px;
+  }
+
+  .cta-card {
+    padding: 48px 44px;
+  }
+
+  .tool-mount {
+    font-size: 16px;
+  }
+
+  #sf-cron.tool-mount {
+    min-height: 1209px;
+  }
+
+  #sf-dates.tool-mount {
+    min-height: 905px;
+  }
+}
+
+/* Tablet & Mobile Breakpoints */
 @media (max-width: 860px) {
   .grid-3,
   .cols-3,
@@ -925,49 +1003,66 @@ body[data-format="hero"] .site-header {
   }
 
   .sequence-step {
-    border-right: none;
     padding-right: 0;
     padding-bottom: 20px;
-    border-bottom: 1px solid var(--theme-rule);
+  }
+
+  .sequence-step + .sequence-step {
+    padding-left: 0;
+    padding-top: 20px;
+    border-left: none;
+    border-top: 1px solid var(--theme-rule);
   }
 
   .sequence-step:last-child {
-    border-bottom: none;
     padding-bottom: 0;
   }
 }
 
 @media (max-width: 736px) {
-  .container {
-    padding: 0 16px;
+  :root {
+    --container-pad: 16px;
   }
 
+  /* Matches Carrd mobile header: stacked 2-row layout, brand left on row 1, nav links right-aligned on row 2 */
   .header-inner {
-    flex-wrap: wrap;
-    gap: 4px 16px;
-    padding-top: 10px;
-    padding-bottom: 10px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding-top: 12px;
+    padding-bottom: 12px;
     min-height: 0;
+  }
+
+  .site-brand {
+    align-self: flex-start;
+    gap: 10px;
+    font-size: 1.15rem;
+  }
+
+  .site-brand img {
+    width: 27px;
+    height: 29px;
   }
 
   .site-nav {
     width: 100%;
-    gap: 2px 12px;
-    overflow-x: auto;
-  }
-
-  .site-nav a {
-    padding: 6px 4px;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 4px 16px;
   }
 
   .hero-stage {
-    margin-top: -88px;
-    padding-top: 120px;
-    padding-bottom: 92px;
+    padding: 52px 0 56px;
+  }
+
+  .hero-stage h1 {
+    font-size: 2.5rem;
+    line-height: 1.02;
   }
 
   .stage-tools {
-    margin-top: -48px;
+    margin-top: 28px;
   }
 
   .grid-2,
@@ -977,7 +1072,7 @@ body[data-format="hero"] .site-header {
   }
 
   .tool-sheet {
-    padding: 24px 20px;
+    padding: 22px 20px;
   }
 
   .btn-sheet,
@@ -987,20 +1082,20 @@ body[data-format="hero"] .site-header {
   }
 
   .band-sequence {
-    margin-top: 48px;
-    padding: 40px 0;
+    margin-top: 44px;
+    padding: 36px 0 40px;
   }
 
   .section-block {
-    margin-top: 48px;
+    margin-top: 44px;
   }
 
   .section-ruled {
-    padding-top: 40px;
+    padding-top: 36px;
   }
 
   .cta-stage {
-    margin-top: 52px;
+    margin-top: 48px;
   }
 
   .cta-card {
@@ -1010,8 +1105,14 @@ body[data-format="hero"] .site-header {
   }
 
   .site-footer {
-    margin-top: 48px;
-    padding: 24px 0 36px;
+    margin-top: 36px;
+    padding-bottom: 28px;
+  }
+}
+
+@media (max-width: 359px) {
+  .site-nav {
+    gap: 4px 11px;
   }
 }
 

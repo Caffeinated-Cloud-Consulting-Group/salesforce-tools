@@ -114,7 +114,7 @@ test('SEO meta tags, Open Graph, Twitter cards, JSON-LD, and internal links matc
 
     if (entry.key === 'index') {
       const col = graph.find((n) => n['@type'] === 'CollectionPage');
-      expect(col?.['name']).toBe(SITE.brandWordmark);
+      expect(col?.['name']).toBe(SITE.collectionName);
     } else {
       const app = graph.find((n) => n['@type'] === 'WebApplication');
       expect(app?.['name']).toBe(entry.h1);
@@ -282,8 +282,8 @@ test('zero horizontal overflow at 320/375/1280px, zero Axe WCAG 2.2 AA violation
     }
   }
 
-  // 2. Responsive horizontal overflow check at 320px, 375px, 390x844, and 1280px across all pages
-  for (const [width, height] of [[320, 812], [375, 812], [390, 844], [1280, 800]] as const) {
+  // 2. Responsive horizontal overflow check at 320px, 375px, 390x844, 1280px, and 1920px across all pages
+  for (const [width, height] of [[320, 812], [375, 812], [390, 844], [1280, 800], [1920, 1080]] as const) {
     await page.setViewportSize({ width, height });
     for (const entry of PAGES) {
       const target = entry.key === '404' ? '/missing-responsive-check' : entry.slug;
@@ -293,53 +293,80 @@ test('zero horizontal overflow at 320/375/1280px, zero Axe WCAG 2.2 AA violation
     }
   }
 
-  // 2b. Gemini Frontend Design checks: single-line desktop nav, stronger brand wordmark, and >= 13px text floor above the fold
-  await page.setViewportSize({ width: 1280, height: 800 });
-  for (const entry of INDEXABLE_PAGES) {
-    await page.goto(`${baseUrl}${entry.slug}`);
+  // 2b. Carrd header parity & Gemini Frontend Design checks across 1280x800 (<=1680px) and 1920x1080 (>1680px)
+  for (const [vpWidth, expectedContainer] of [[1280, 1080], [1920, 1440]] as const) {
+    await page.setViewportSize({ width: vpWidth, height: 800 });
+    for (const entry of INDEXABLE_PAGES) {
+      await page.goto(`${baseUrl}${entry.slug}`);
 
-    const navStats = await page.evaluate(() => {
-      const brand = document.querySelector('.site-brand') as HTMLElement;
-      const links = [...document.querySelectorAll('.site-nav a')] as HTMLElement[];
-      const bRect = brand.getBoundingClientRect();
-      const bCenter = bRect.top + bRect.height / 2;
-      const maxLinkDelta = Math.max(...links.map((l) => {
-        const r = l.getBoundingClientRect();
-        return Math.abs(r.top + r.height / 2 - bCenter);
-      }));
-      return {
-        brandSize: parseFloat(getComputedStyle(brand).fontSize),
-        linkSize: parseFloat(getComputedStyle(links[0]).fontSize),
-        maxLinkDelta,
-        heroAtTop: document.body.dataset.format === 'hero'
-          ? (document.querySelector('.hero-stage') as HTMLElement).getBoundingClientRect().top
-          : 0,
-      };
-    });
-    expect(navStats.brandSize).toBeGreaterThan(navStats.linkSize);
-    expect(navStats.maxLinkDelta).toBeLessThanOrEqual(4);
-    expect(navStats.heroAtTop).toBe(0);
+      const navStats = await page.evaluate(() => {
+        const header = document.querySelector('.site-header') as HTMLElement;
+        const headerInner = document.querySelector('.header-inner') as HTMLElement;
+        const brand = document.querySelector('.site-brand') as HTMLElement;
+        const links = [...document.querySelectorAll('.site-nav a')] as HTMLAnchorElement[];
+        const hRect = header.getBoundingClientRect();
+        const bRect = brand.getBoundingClientRect();
+        const bCenter = bRect.top + bRect.height / 2;
+        const maxLinkDelta = Math.max(...links.map((l) => {
+          const r = l.getBoundingClientRect();
+          return Math.abs(r.top + r.height / 2 - bCenter);
+        }));
+        const heroSeam = document.body.dataset.format === 'hero'
+          ? Math.abs((document.querySelector('.hero-stage') as HTMLElement).getBoundingClientRect().top - hRect.bottom)
+          : 0;
+        return {
+          headerTop: hRect.top,
+          headerBg: getComputedStyle(header).backgroundColor,
+          containerWidth: Math.round(headerInner.getBoundingClientRect().width),
+          brandText: brand.textContent?.trim(),
+          brandHref: brand.getAttribute('href'),
+          brandSize: parseFloat(getComputedStyle(brand).fontSize),
+          linkLabels: links.map((l) => l.textContent?.trim()),
+          linkHrefs: links.map((l) => l.getAttribute('href')),
+          linkSize: parseFloat(getComputedStyle(links[0]).fontSize),
+          maxLinkDelta,
+          heroSeam,
+        };
+      });
+      expect(navStats.headerTop).toBe(0);
+      expect(navStats.headerBg).toBe('rgb(10, 30, 56)');
+      expect(navStats.containerWidth).toBe(expectedContainer);
+      expect(navStats.brandText).toBe('Caffeinated Cloud');
+      expect(navStats.brandHref).toBe(SITE.mainSiteUrl);
+      expect(navStats.linkLabels).toEqual(['Services', 'Approach', 'Tools', 'Contact']);
+      expect(navStats.linkHrefs).toEqual([
+        `${SITE.mainSiteUrl}#services`,
+        `${SITE.mainSiteUrl}#approach`,
+        '/',
+        SITE.contactUrl,
+      ]);
+      expect(navStats.brandSize).toBeGreaterThan(navStats.linkSize);
+      expect(navStats.maxLinkDelta).toBeLessThanOrEqual(4);
+      expect(navStats.heroSeam).toBeLessThanOrEqual(1);
 
-    const tinyAboveFold = await page.evaluate(() => {
-      const offenders: string[] = [];
-      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-      let node: Node | null;
-      while ((node = walker.nextNode())) {
-        if (!node.nodeValue || !node.nodeValue.trim()) continue;
-        const el = node.parentElement;
-        if (!el || el.closest('.sr-only, .sfc-sr, script, style, noscript')) continue;
-        const cs = getComputedStyle(el);
-        if (cs.display === 'none' || cs.visibility === 'hidden') continue;
-        const rect = el.getBoundingClientRect();
-        if (rect.width === 0 || rect.height === 0 || rect.top >= 800 || rect.bottom <= 0) continue;
-        const px = parseFloat(cs.fontSize);
-        if (px < 12.95) {
-          offenders.push(`${el.tagName}.${el.className}="${node.nodeValue.trim().slice(0, 24)}" (${px}px)`);
-        }
+      if (vpWidth === 1280) {
+        const tinyAboveFold = await page.evaluate(() => {
+          const offenders: string[] = [];
+          const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+          let node: Node | null;
+          while ((node = walker.nextNode())) {
+            if (!node.nodeValue || !node.nodeValue.trim()) continue;
+            const el = node.parentElement;
+            if (!el || el.closest('.sr-only, .sfc-sr, script, style, noscript')) continue;
+            const cs = getComputedStyle(el);
+            if (cs.display === 'none' || cs.visibility === 'hidden') continue;
+            const rect = el.getBoundingClientRect();
+            if (rect.width === 0 || rect.height === 0 || rect.top >= 800 || rect.bottom <= 0) continue;
+            const px = parseFloat(cs.fontSize);
+            if (px < 12.95) {
+              offenders.push(`${el.tagName}.${el.className}="${node.nodeValue.trim().slice(0, 24)}" (${px}px)`);
+            }
+          }
+          return offenders;
+        });
+        expect(tinyAboveFold, `Text < 13px above fold on ${entry.slug}`).toEqual([]);
       }
-      return offenders;
-    });
-    expect(tinyAboveFold, `Text < 13px above fold on ${entry.slug}`).toEqual([]);
+    }
   }
 
   // 3. Axe WCAG 2.2 AA + heading-order audit across all pages (including post-interaction widget states)

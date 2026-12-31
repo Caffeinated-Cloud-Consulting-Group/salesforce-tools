@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{title}}</title>
 {{headMetaHtml}}
-  <meta name="theme-color" content="#0C2340">
+  <meta name="theme-color" content="#081C36">
   <meta name="color-scheme" content="light">
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
   <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png">
@@ -19,11 +19,11 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="site-brand" href="/"{{brandAriaCurrent}}>
+      <a class="site-brand" href="{{mainSiteUrl}}">
         <img src="{{headerLogoPath}}" alt="" width="30" height="32" decoding="async">
         <span>{{brandWordmark}}</span>
       </a>
-      <nav class="site-nav" aria-label="Tools">
+      <nav class="site-nav" aria-label="Primary">
 {{headerNavHtml}}
       </nav>
     </div>
@@ -37,16 +37,20 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-top">
+    <div class="container">
+      <div class="footer-inner">
         <p class="footer-copy">{{footerCopyright}}</p>
         <nav class="footer-nav" aria-label="Footer">
-          <a href="{{mainSiteUrl}}">C3G home</a>
+          <a href="{{servicesUrl}}">Services</a>
+          <span class="footer-dot" aria-hidden="true">&middot;</span>
           <a href="/">Salesforce tools</a>
+          <span class="footer-dot" aria-hidden="true">&middot;</span>
+          <a href="{{contactUrl}}">Contact</a>
+          <span class="footer-dot" aria-hidden="true">&middot;</span>
           <a href="{{repoUrl}}">Source code</a>
         </nav>
+        <p class="footer-note">{{footerNote}}</p>
       </div>
-      <p class="footer-note">{{footerNote}}</p>
     </div>
   </footer>
 {{widgetScriptHtml}}

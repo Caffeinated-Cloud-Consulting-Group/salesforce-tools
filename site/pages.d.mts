@@ -6,6 +6,7 @@ export interface SiteConfig {
   orgName: string;
   orgShortName: string;
   brandWordmark: string;
+  collectionName: string;
   ogImagePath: string;
   ogImageAlt: string;
   orgLogoPath: string;
